@@ -8,25 +8,27 @@
     <title>{{ $title }}</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
-<body>
+<body class="m-3">
     <header>
-        <x-button variant="secondary" type="link" label="Home">
+        <br>
+        <x-button variant="secondary" type="link" id="abc" href="{{ route('index') }}">
             Home
         </x-button>
 
-        <x-button variant="secondary" type="link" label="Projects">
-            Projects
+        <x-button variant="secondary" type="link" href="{{ route('jan-frederik') }}">
+            Jan-Frederik
         </x-button>
 
-        <x-button variant="secondary" type="link" label="About">
-            Projects
+        <x-button variant="secondary" type="link">
+            About
         </x-button>
     </header>
+    <main>
+        {{ $slot }}
+    </main>
 
-    {{ $slot }}
-
-    <footer>
-        Footer
+    <footer class="fixed bottom-0 left-0 m-3">
+        © 2026 JFM
     </footer>
 </body>
 </html>

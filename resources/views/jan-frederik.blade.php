@@ -1,15 +1,8 @@
 <x-layout title="Jan-Frederik">
-    <h1>Hello</h1>
+    <h1 class="my-6 text-xl font-serif font-bold">Welcome on my Website</h1>
 
-    <x-button variant="primary" type="button" label="Nope">
-        Test
-    </x-button>
+    <x-card title="Hamburg" image="https://images.pexels.com/photos/30095370/pexels-photo-30095370.jpeg">
+        Das ist die Elbphilharmonie
+    </x-card>
 
-    <x-textinput>
-
-    </x-textinput>
-
-    <p>
-        Hello World
-    </p>
 </x-layout>
