@@ -4,8 +4,11 @@
     <p class="flex justify-center font-serif font-semibold m-2">
         {{ $title }}
     </p>
-    <img class="mx-auto w-7/8" src="{{ $image }}" alt="">
-    <div class="flex justify-center m-2">
-        {{ $slot }}
+
+    <div class="mx-3">
+        <img class="mx-auto" src="{{ $image }}" alt="">
+        <div class="flex justify-center text-center my-2">
+            {{ $slot }}
+        </div>
     </div>
 </div>

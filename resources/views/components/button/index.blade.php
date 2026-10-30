@@ -23,3 +23,7 @@
         {{ $slot }}
     </a>
 @endif
+
+@if($type === 'submit')
+    <input class="{{ $styling }}" type="submit" value="{{ $slot }}" />
+@endif

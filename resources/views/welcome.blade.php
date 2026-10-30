@@ -1,12 +1,8 @@
 <x-layout title="Welcome">
-    <h1>Hello</h1>
+
+    <form action="{{ route('image.uploaded') }}" method="POST" enctype="multipart/form-data">
+        <x-image-upload name="image_uploads" />
+    </form>
 
 
-    <button>
-        Test
-    </button>
-
-    <p>
-        Hello Index
-    </p>
 </x-layout>
