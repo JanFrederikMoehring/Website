@@ -8,8 +8,11 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('jf', function (Blueprint $table) {
-            $table->id();
+        Schema::create('photos', function(Blueprint $table) {
+            $table->string('uuid');
+            $table->string('original_name');
+            $table->string('mime_type');
+            $table->string('path');
         });
     }
 };

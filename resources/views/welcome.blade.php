@@ -1,8 +1,11 @@
 <x-layout title="Welcome">
+    <form action="{{ route('uploads') }}" method="POST" enctype="multipart/form-data">
+        @csrf
 
-    <form action="{{ route('image.uploaded') }}" method="POST" enctype="multipart/form-data">
-        <x-image-upload name="image_uploads" />
+        <x-image-upload name="uploads" />
+
+        <x-button type="submit" variant="secondary">
+            Upload
+        </x-button>
     </form>
-
-
 </x-layout>
