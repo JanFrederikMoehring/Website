@@ -22,13 +22,13 @@ class UploadController
 
         $uuidName = Str::uuid() . '.' . $file->getClientOriginalExtension();
 
-        $file->storeAs('Images', $uuidName);
+        $path = $file->storeAs('Images', $uuidName);
 
         DB::insert('insert into photos (uuid, original_name, mime_type, path) values (?, ?, ?, ?)', [
             $uuidName,
             $file->getClientOriginalName(),
             $file->getClientMimeType(),
-            'storage/app/private/Images'
+            $path
             ]);
     }
 }
