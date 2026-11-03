@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Photo;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -24,11 +25,16 @@ class UploadController
 
         $path = $file->storeAs('Images', $uuidName);
 
-        DB::insert('insert into photos (uuid, original_name, mime_type, path) values (?, ?, ?, ?)', [
-            $uuidName,
-            $file->getClientOriginalName(),
-            $file->getClientMimeType(),
-            $path
-            ]);
+        $owner = 'admin';
+
+        $photo = new Photo();
+
+        $photo->uuid_name = $uuidName;
+        $photo->original_name = $file->getClientOriginalName();
+        $photo->mime_type = $file->getClientMimeType();
+        $photo->path = $path;
+        $photo->owner = $owner;
+
+        $photo->save();
     }
 }

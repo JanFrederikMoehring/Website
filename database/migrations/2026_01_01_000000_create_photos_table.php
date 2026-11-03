@@ -9,10 +9,12 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('photos', function(Blueprint $table) {
-            $table->string('uuid');
+            $table->id();
+            $table->string('uuid_name');
             $table->string('original_name');
             $table->string('mime_type');
             $table->string('path');
+            $table->string('owner');
         });
     }
 };
