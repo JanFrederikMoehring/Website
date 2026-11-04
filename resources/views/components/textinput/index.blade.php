@@ -1,5 +1,6 @@
-@props(['label' => 'no label set'])
+@props(['label', 'type' => 'text', 'name'])
 
-<label for {{ $label }}>{{ $label }}</label>
-<input type="text" id="{{ $label }}" placeholder="here comes your text">
-
+<div class="flex my-2 w-full gap-2">
+    <label for="{{ $label }}" class="flex-none">{{ $label }}</label>
+    <input type="{{ $type }}" id="{{ $label }}" name="{{ $name }}" class="border rounded flex-1 min-w-0 w-[154px]">
+</div>

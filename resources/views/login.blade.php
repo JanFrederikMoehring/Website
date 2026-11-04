@@ -1,10 +1,16 @@
-<x-layout title="Login">
+<x-layout title="Login" header="no">
 
-    <form method="POST" action="{{ route('login.attempt') }}">
-        @csrf
-    <input type="email" name="email" placeholder="Email">
-    <input type="password" name="password" placeholder="Password">
-    <button type="submit">Submit</button>
-    </form>
+    <div class="grid place-items-center min-h-screen">
+        <x-card title="Login" image="https://images.pexels.com/photos/20487289/pexels-photo-20487289.jpeg">
+            <form method="POST" action="{{ route('login.attempt') }}" class="block">
+                @csrf
+               <div>
+                   <x-textinput label="User" type="text" name="email"/>
+                   <x-textinput label="Password" type="password" name="password"/>
+                   <x-button variant="secondary" type="submit">Submit</x-button>
+               </div>
+            </form>
+        </x-card>
+    </div>
 
 </x-layout>

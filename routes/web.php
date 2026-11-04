@@ -1,6 +1,6 @@
 <?php
 
-use App\Http\Controllers\ImageController;
+use App\Http\Controllers\PhotoController;
 use App\Http\Controllers\IndexController;
 use App\Http\Controllers\JanFrederikController;
 use App\Http\Controllers\UploadController;
@@ -12,7 +12,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/jan-frederik', JanFrederikController::class)
         ->name('jan-frederik');
 
-    Route::get('/photos/{filename}', ImageController::class)
+    Route::get('/photos/{filename}', PhotoController::class)
         ->name('photos');
 
     Route::post('/uploads', UploadController::class)
