@@ -22,9 +22,8 @@ Route::middleware('auth')->group(function () {
         ->name('index');
 });
 
-Route::get('/login', function() {
-    return view('login');
-})->name('login');
+Route::view('/login', 'login')
+    ->name('login');
 
 Route::post('/login', LoginController::class)
     ->name('login.attempt');
