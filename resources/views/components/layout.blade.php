@@ -22,6 +22,13 @@
         <x-button variant="secondary" type="link">
             About
         </x-button>
+
+        <form method="POST" action="{{ route('logout') }}" class="fixed top-0 right-0">
+            @csrf
+            <x-button variant="secondary" type="submit">
+                Logout
+            </x-button>
+        </form>
     </header>
     <main>
         {{ $slot }}

@@ -10,7 +10,7 @@ class ImageController
     public function __invoke($filename)
     {
         $image = DB::table('photos')
-            ->where('uuid', $filename)
+            ->where('uuid_name', $filename)
             ->get();
 
         if ($image->isNotEmpty()) {
