@@ -8,9 +8,8 @@
     <title>{{ $title }}</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
-<body class="m-3">
+<body class="my-4">
     <header>
-        <br>
         <x-button variant="secondary" type="link" id="abc" href="{{ route('index') }}">
             Home
         </x-button>

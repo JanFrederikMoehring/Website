@@ -7,19 +7,20 @@ use App\Http\Controllers\UploadController;
 use App\Http\Controllers\LoginController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', IndexController::class)
-    ->name('index');
+Route::middleware('auth')->group(function () {
 
-Route::get('/jan-frederik', JanFrederikController::class)
-    ->middleware('auth')
-    ->name('jan-frederik');
+    Route::get('/jan-frederik', JanFrederikController::class)
+        ->name('jan-frederik');
 
-Route::post('/uploads', UploadController::class)
-    ->name('uploads');
+    Route::get('/photos/{filename}', ImageController::class)
+        ->name('photos');
 
-Route::get('/photos/{filename}', ImageController::class)
-    ->middleware('auth')
-    ->name('photos');
+    Route::post('/uploads', UploadController::class)
+        ->name('uploads');
+
+    Route::get('/', IndexController::class)
+        ->name('index');
+});
 
 Route::get('/login', function() {
     return view('login');
@@ -32,5 +33,5 @@ Route::post('logout', function() {
     Auth::guard('web')->logout();
     Session::invalidate();
     Session::regenerateToken();
-    return redirect('/');
+    return redirect('/login');
 })->name('logout');
