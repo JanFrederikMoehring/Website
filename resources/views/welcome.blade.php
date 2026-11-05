@@ -1,4 +1,5 @@
 <x-layout title="Welcome">
+
     <form action="{{ route('uploads') }}" method="POST" enctype="multipart/form-data">
         @csrf
 

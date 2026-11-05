@@ -23,6 +23,7 @@ Route::middleware('auth')->group(function () {
 });
 
 Route::view('/login', 'login')
+    ->middleware('guest')
     ->name('login');
 
 Route::post('/login', LoginController::class)
