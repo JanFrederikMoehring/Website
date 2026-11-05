@@ -33,7 +33,7 @@ class UploadController
         $photo->original_name = $file->getClientOriginalName();
         $photo->mime_type = $file->getClientMimeType();
         $photo->path = $path;
-        $photo->owner = $owner;
+        $photo->user_id = $owner;
 
         $photo->save();
     }

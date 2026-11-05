@@ -1,0 +1,23 @@
+<?php
+
+namespace App\Helper;
+
+use App\Models\User;
+
+class Auth
+{
+    public static function getUser(): User
+    {
+        return self::findUser() ?? throw new \RuntimeException('User is not logged in');
+    }
+
+    public static function findUser(): User
+    {
+        $user = \Illuminate\Support\Facades\Auth::user();
+
+        $user instanceof User ?? throw new \RuntimeException('User is not logged in');
+
+        return $user;
+
+    }
+}

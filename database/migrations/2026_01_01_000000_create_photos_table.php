@@ -14,7 +14,7 @@ return new class extends Migration
             $table->string('original_name');
             $table->string('mime_type');
             $table->string('path');
-            $table->string('owner');
+            $table->string('user_id');
         });
     }
 };

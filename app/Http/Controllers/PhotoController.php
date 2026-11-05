@@ -14,16 +14,21 @@ class PhotoController
             ->where('uuid_name', $filename)
             ->get();
 
-        $owner = DB::table('photos')
+        $userId = DB::table('photos')
             ->where('uuid_name', $filename)
-            ->value('owner');
+            ->value('user_id');
 
-
-        if ($image->isNotEmpty() && $owner === Auth::getUser()->name) {
-            return Storage::disk('local')->response('Images/' . $filename);
-        } else {
-            return 'The image you searched for is not available';
+        if ($image->isEmpty()) {
+            abort(404);
         }
+
+        if ((int) $userId !== Auth::id()) {
+            return back()->withErrors([
+                'photo' => 'Youre not allowed to see this photo'
+            ]);
+        }
+
+        return Storage::disk('local')->response('Images/' . $filename);
 
     }
 }

@@ -8,6 +8,8 @@
                    <x-textinput label="User" type="text" name="email"/>
                    <x-textinput label="Password" type="password" name="password"/>
                    <x-button variant="secondary" type="submit">Submit</x-button>
+                   <br>
+                   <x-error name="email"/>
                </div>
             </form>
         </x-card>
