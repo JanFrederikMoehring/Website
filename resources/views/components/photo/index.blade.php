@@ -1,8 +1,8 @@
-@props(['image'])
+@props(['cover', 'image'])
 
-<div class="w-xs">
+<div>
     <a href="{{ $image }}">
-        <img src="{{ $image }}" alt="">
+        <img src="{{ $cover }}" alt="">
     </a>
 
 </div>

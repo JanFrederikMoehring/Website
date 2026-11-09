@@ -12,10 +12,12 @@ class PhotoController
     {
         $image = DB::table('photos')
             ->where('uuid_name', $filename)
+            ->orWhere('cover_name', $filename)
             ->get();
 
         $userId = DB::table('photos')
             ->where('uuid_name', $filename)
+            ->orWhere('cover_name', $filename)
             ->value('user_id');
 
         if ($image->isEmpty()) {
