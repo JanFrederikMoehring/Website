@@ -2,9 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Helper\Auth;
 use App\Models\Photo;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rules\File;
 
@@ -25,7 +25,7 @@ class UploadController
 
         $path = $file->storeAs('Images', $uuidName);
 
-        $owner = 'admin';
+        $userID = Auth::getUser()->id;
 
         $photo = new Photo();
 
@@ -33,7 +33,7 @@ class UploadController
         $photo->original_name = $file->getClientOriginalName();
         $photo->mime_type = $file->getClientMimeType();
         $photo->path = $path;
-        $photo->user_id = $owner;
+        $photo->user_id = $userID;
 
         $photo->save();
     }

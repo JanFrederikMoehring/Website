@@ -22,7 +22,7 @@ class LoginController extends Controller
             ]);
         } catch (\Illuminate\Validation\ValidationException) {
             return back()->withErrors([
-                'email' => 'Your credentials are wrong'
+                'email' => 'Your have to enter a valid email and password'
             ])->onlyInput('email');
         }
 
