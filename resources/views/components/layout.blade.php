@@ -20,8 +20,8 @@
                 Jan-Frederik
             </x-button>
 
-            <x-button variant="secondary" type="link">
-                About
+            <x-button variant="secondary" type="link" href="{{ route('gallery') }}">
+                Gallery
             </x-button>
 
             <form method="POST" action="{{ route('logout') }}" class="fixed top-0 right-0">
