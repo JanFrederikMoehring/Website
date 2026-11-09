@@ -1,5 +1,9 @@
 <x-layout title="photos">
 
-    <x-card title="Your requested photo" image="{{ route('photos', ['filename' => '74d2ab9b-0fe6-4f20-a448-d864d3a860e8.jpg']) }}"></x-card>
+    <div class="grid grid-cols-3">
+        @foreach (DB::table('photos')->where('user_id', App\Helper\Auth::getUser()->id)->get() as $photo)
+            <x-photo image="{{ route('photos', ['filename' => $photo->uuid_name]) }}"></x-photo>
+        @endforeach
+    </div>
 
 </x-layout>

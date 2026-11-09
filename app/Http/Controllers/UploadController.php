@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rules\File;
 
+
 class UploadController
 {
     public function __invoke(Request $request)
@@ -21,9 +22,15 @@ class UploadController
 
         $file = $request->file('uploads');
 
-        $uuidName = Str::uuid() . '.' . $file->getClientOriginalExtension();
+        $fileForCover = $request->image('uploads')
+            ->cover(600, 600);
+
+        $uuid = Str::uuid();
+        $uuidName = $uuid . '.' . $file->getClientOriginalExtension();
+        $coverName = $uuid . '_cover.' . $file->getClientOriginalExtension();
 
         $path = $file->storeAs('Images', $uuidName);
+        $coverPath = $fileForCover->storeAs('Images', $coverName);
 
         $userID = Auth::getUser()->id;
 
@@ -31,6 +38,7 @@ class UploadController
 
         $photo->uuid_name = $uuidName;
         $photo->original_name = $file->getClientOriginalName();
+        $photo->cover_name = $coverName;
         $photo->mime_type = $file->getClientMimeType();
         $photo->path = $path;
         $photo->user_id = $userID;

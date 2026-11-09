@@ -12,6 +12,7 @@ return new class extends Migration
             $table->id();
             $table->string('uuid_name');
             $table->string('original_name');
+            $table->string('cover_name');
             $table->string('mime_type');
             $table->string('path');
             $table->string('user_id');
