@@ -42,6 +42,8 @@ class UploadController
         $photo->mime_type = $file->getClientMimeType();
         $photo->path = $path;
         $photo->user_id = $userID;
+        $photo->gallery_id;
+        $photo->gallery_name = $galleryName;
 
         $photo->save();
     }

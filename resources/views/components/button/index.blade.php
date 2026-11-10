@@ -6,7 +6,7 @@
         }
 
     if ($variant === 'secondary') {
-        $styling = 'm-2 border py-2 px-3 rounded-full font-semibold font-serif';
+        $styling = 'm-2 border py-2 px-3 rounded-full font-semibold font-serif bg-white';
     }
 
 @endphp

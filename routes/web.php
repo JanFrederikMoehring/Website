@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\GalleryController;
+use App\Http\Controllers\GalleryOverviewController;
+use App\Http\Controllers\MakeGalleryController;
 use App\Http\Controllers\PhotoController;
 use App\Http\Controllers\IndexController;
 use App\Http\Controllers\JanFrederikController;
@@ -22,8 +24,14 @@ Route::middleware('auth')->group(function () {
     Route::get('/', IndexController::class)
         ->name('index');
 
-    Route::get('/gallery', GalleryController::class)
+    Route::get('/gallery', GalleryOverviewController::class)
+        ->name('gallery.overview');
+
+    Route::get('/gallery/{galleryname}', GalleryController::class )
         ->name('gallery');
+
+    Route::post('/gallery', MakeGalleryController::class)
+        ->name('make.gallery');
 });
 
 Route::view('/login', 'login')

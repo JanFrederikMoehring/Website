@@ -16,6 +16,8 @@ return new class extends Migration
             $table->string('mime_type');
             $table->string('path');
             $table->string('user_id');
+
+            $table->timestamps();
         });
     }
 };

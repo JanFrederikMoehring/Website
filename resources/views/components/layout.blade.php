@@ -20,7 +20,7 @@
                 Jan-Frederik
             </x-button>
 
-            <x-button variant="secondary" type="link" href="{{ route('gallery') }}">
+            <x-button variant="secondary" type="link" href="{{ route('gallery.overview') }}">
                 Gallery
             </x-button>
 
@@ -37,7 +37,7 @@
         {{ $slot }}
     </main>
 
-    <footer class="fixed bottom-0 left-0 m-3">
+    <footer class="fixed bottom-0 left-0 m-3 bg-white rounded-full p-1">
         © 2026 JFM
     </footer>
 </body>
