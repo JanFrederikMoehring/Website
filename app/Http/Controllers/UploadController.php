@@ -38,13 +38,13 @@ class UploadController
 
         $photo = new Photo();
 
+        $photo->user_id = $userID;
+        $photo->gallery_id = $galleryID;
         $photo->uuid_name = $uuidName;
         $photo->original_name = $file->getClientOriginalName();
         $photo->cover_name = $coverName;
         $photo->mime_type = $file->getClientMimeType();
         $photo->path = $path;
-        $photo->user_id = $userID;
-        $photo->gallery_id = $galleryID;
 
         $photo->save();
     }

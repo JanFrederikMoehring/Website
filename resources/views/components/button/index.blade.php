@@ -2,7 +2,7 @@
 
 @php
     if ($variant === 'primary') {
-        $styling = 'm-2 border py-3 px-5 rounded-full';
+        $styling = 'border py-2 px-3 rounded-full font-semibold font-serif bg-white';
         }
 
     if ($variant === 'secondary') {

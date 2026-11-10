@@ -6,13 +6,13 @@ use Illuminate\Database\Eloquent\Model;
 
 /**
  * @property-read int $id
+ * @property string $user_id
+ * @property string $gallery_id
  * @property string $uuid_name
  * @property string $original_name
  * @property string $cover_name
  * @property string $mime_type
  * @property string $path
- * @property string $user_id
- * @property string $gallery_id
  */
 class Photo extends Model
 {

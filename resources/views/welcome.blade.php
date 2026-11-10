@@ -1,15 +1,5 @@
 <x-layout title="Welcome">
 
-    <form action="{{ route('uploads') }}" method="POST" enctype="multipart/form-data">
-        @csrf
+Hello and Welcome on my website. This is a website where you can upload your photos and share them.
 
-        <x-image-upload name="uploads" />
-
-        <x-button type="submit" variant="secondary">
-            Upload
-        </x-button>
-
-        <x-error name="uploads"/>
-        <x-error name="photo"/>
-    </form>
 </x-layout>

@@ -10,13 +10,13 @@ return new class extends Migration
     {
         Schema::create('photos', function(Blueprint $table) {
             $table->id();
+            $table->string('user_id');
+            $table->string('gallery_id');
             $table->string('uuid_name');
             $table->string('original_name');
             $table->string('cover_name');
             $table->string('mime_type');
             $table->string('path');
-            $table->string('user_id');
-            $table->string('gallery_id');
 
             $table->timestamps();
         });
