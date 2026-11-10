@@ -5,19 +5,21 @@ namespace App\Http\Controllers;
 use App\Helper\Auth;
 use App\Models\Gallery;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Redirect;
+use Illuminate\Support\Str;
 
 class MakeGalleryController
 {
     public function __invoke(Request $request): \Illuminate\Http\RedirectResponse
     {
         $galleryName = $request->Gallery;
+        $gallerySlug = Str::slug($galleryName);
 
         $userID = Auth::getUser()->id;
 
         $gallery = new Gallery();
 
         $gallery->gallery_name = $galleryName;
+        $gallery->gallery_slug = $gallerySlug;
         $gallery->user_id = $userID;
 
         $gallery->save();

@@ -27,7 +27,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/gallery', GalleryOverviewController::class)
         ->name('gallery.overview');
 
-    Route::get('/gallery/{galleryname}', GalleryController::class )
+    Route::get('/gallery/{galleryname}/{id}', GalleryController::class )
         ->name('gallery');
 
     Route::post('/gallery', MakeGalleryController::class)

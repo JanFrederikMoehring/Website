@@ -6,8 +6,9 @@
     </form>
 
     @foreach (DB::table('galleries')
+                ->where('user_id', App\Helper\Auth::getUser()->id)
                 ->get() as $gallery)
-    <a href="{{ route('gallery', ['galleryname' => $gallery->gallery_name]) }}">
+    <a href="{{ route('gallery', ['galleryname' => $gallery->gallery_slug, 'id' => $gallery->id]) }}">
         <x-card title="{{ $gallery->gallery_name }}" image="none">
 
         </x-card>
