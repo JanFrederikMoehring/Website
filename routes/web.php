@@ -4,6 +4,7 @@ use App\Http\Controllers\GalleryController;
 use App\Http\Controllers\GalleryOverviewController;
 use App\Http\Controllers\MakeGalleryController;
 use App\Http\Controllers\PhotoController;
+use App\Http\Controllers\PhotoOriginalController;
 use App\Http\Controllers\IndexController;
 use App\Http\Controllers\JanFrederikController;
 use App\Http\Controllers\UploadController;
@@ -17,6 +18,9 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/photos/{filename}', PhotoController::class)
         ->name('photos');
+
+    Route::get('/photos/original/{filename}', PhotoOriginalController::class)
+        ->name('original.photos');
 
     Route::post('/uploads', UploadController::class)
         ->name('uploads');

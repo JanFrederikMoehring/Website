@@ -25,7 +25,7 @@
                     ->where('gallery_id', basename(request()->url()))
                     ->paginate(5) as $photo)
             <x-photo
-                cover="{{ route('photos', ['filename' => $photo->cover_name]) }}"
+                cover="{{ route('original.photos', ['filename' => $photo->cover_name]) }}"
                 image="{{ route('photos', ['filename' => $photo->uuid_name]) }}">
             </x-photo>
         @endforeach
