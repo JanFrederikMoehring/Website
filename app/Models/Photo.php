@@ -12,6 +12,7 @@ use Illuminate\Database\Eloquent\Model;
  * @property string $original_name
  * @property string $cover_name
  * @property string $mime_type
+ * @property string $file_size
  * @property string $path
  */
 class Photo extends Model

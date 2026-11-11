@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Helper\Auth;
 use App\Models\Photo;
 use Illuminate\Http\Request;
+use Illuminate\Support\Number;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rules\File;
 
@@ -32,6 +33,8 @@ class UploadController
         $path = $file->storeAs('Images', $uuidName);
         $coverPath = $fileForCover->storeAs('Images', $coverName);
 
+        $fileSize = Number::filesize($file->getSize());
+
         $userID = Auth::getUser()->id;
 
         $galleryID = basename($request->header('referer'));
@@ -44,6 +47,7 @@ class UploadController
         $photo->original_name = $file->getClientOriginalName();
         $photo->cover_name = $coverName;
         $photo->mime_type = $file->getClientMimeType();
+        $photo->file_size = $fileSize;
         $photo->path = $path;
 
         $photo->save();

@@ -1,17 +1,26 @@
 @php
-    $photoName = DB::table('photos')
+    $photo = DB::table('photos')
     ->where('uuid_name', basename(request()->url()))
-    ->value('original_name');
+    ->first();
 @endphp
 
 
-<x-layout title="{{ $photoName }}">
+<x-layout title="{{ $photo->original_name }}">
 
-    <div class="fixed inset-0 grid grid-cols-2 h-screen w-screen">
-        <div>
-            <p class="self-center place-self-end">Hallo</p>
+    <div class="fixed grid grid-cols-4 h-screen w-screen m-3">
+        <div class="justify-items-end mx-3">
+            <p>Name:</p>
+            <p>Format:</p>
+            <p>Uploaded:</p>
+            <p>File-size:</p>
         </div>
-        <img class="self-center place-self-start max-h-[90vh] max-w-[44vw] outline-2 outline-offset-4 rounded" src="{{ route('original.photos', ['filename' => basename(request()->url())])  }}">
+        <div>
+            <p>{{ $photo->original_name }}</p>
+            <p>{{ $photo->mime_type }}</p>
+            <p>{{ $photo->created_at }}</p>
+            <p>{{ $photo->file_size }}</p>
+        </div>
+        <img class="max-h-[87vh] max-w-[44vw] outline-2 outline-offset-4 rounded col-span-2 col-start-3" src="{{ route('original.photos', ['filename' => basename(request()->url())])  }}">
     </div>
 
 </x-layout>

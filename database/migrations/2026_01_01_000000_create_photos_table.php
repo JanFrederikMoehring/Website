@@ -16,6 +16,7 @@ return new class extends Migration
             $table->string('original_name');
             $table->string('cover_name');
             $table->string('mime_type');
+            $table->string('file_size');
             $table->string('path');
 
             $table->timestamps();
