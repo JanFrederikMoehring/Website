@@ -1,12 +1,6 @@
-@php
-    $galleryName = DB::table('galleries')
-    ->where('id', basename(request()->url()))
-    ->value('gallery_name');
-@endphp
+<x-layout title="{{ $gallery->gallery_name }}">
 
-<x-layout title="{{ $galleryName }}">
-
-    <form action="{{ route('uploads') }}" method="POST" enctype="multipart/form-data">
+    <form action="{{ route('gallery.upload', [$gallery]) }}" method="POST" enctype="multipart/form-data">
         @csrf
 
         <x-image-upload name="uploads" />
@@ -20,10 +14,7 @@
     </form>
 
     <div class="grid grid-cols-4 gap-3 m-3">
-        @foreach (DB::table('photos')
-                    ->where('user_id', App\Helper\Auth::getUser()->id)
-                    ->where('gallery_id', basename(request()->url()))
-                    ->paginate(5) as $photo)
+        @foreach ($photos as $photo)
             <x-photo
                 cover="{{ route('original.photos', ['filename' => $photo->cover_name]) }}"
                 image="{{ route('photos', ['filename' => $photo->uuid_name]) }}">
@@ -32,9 +23,6 @@
     </div>
 
     <div class="m-3">
-        {{ (DB::table('photos')
-        ->where('user_id', App\Helper\Auth::getUser()->id)
-        ->paginate(5)
-        ->links()) }}
+        {{ $photos }}
     </div>
 </x-layout>

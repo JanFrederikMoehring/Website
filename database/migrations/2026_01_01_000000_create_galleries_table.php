@@ -12,9 +12,12 @@ return new class extends Migration
             $table->id();
             $table->string('gallery_name');
             $table->string('gallery_slug');
-            $table->string('user_id');
+            $table->unsignedBigInteger('user_id');
+            # $table->string('shared_link');
 
             $table->timestamps();
+
+            $table->foreign('user_id')->references('id')->on('users');
         });
     }
 };

@@ -37,12 +37,10 @@ class UploadController
 
         $userID = Auth::getUser()->id;
 
-        $galleryID = basename($request->header('referer'));
-
         $photo = new Photo();
 
         $photo->user_id = $userID;
-        $photo->gallery_id = $galleryID;
+        $photo->gallery_id = $request->integer('gallery');
         $photo->uuid_name = $uuidName;
         $photo->original_name = $file->getClientOriginalName();
         $photo->cover_name = $coverName;
@@ -51,5 +49,7 @@ class UploadController
         $photo->path = $path;
 
         $photo->save();
+
+        return back();
     }
 }

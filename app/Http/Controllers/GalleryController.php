@@ -2,25 +2,15 @@
 
 namespace App\Http\Controllers;
 
-use App\Helper\Auth;
-use Illuminate\Support\Facades\DB;
+use App\Models\Gallery;
 
 class GalleryController
 {
-    public function __invoke()
+    public function __invoke(Gallery $gallery)
     {
-
-        $galleryUserID =
-            DB::table('galleries')
-                ->where('id', basename(request()->url()))
-                ->value('user_id');
-
-        if (Auth::getUser()->id !== (int) $galleryUserID) {
-            abort(403);
-        }
-
-        return view('gallery');
-
+        return view('gallery', [
+            'gallery' => $gallery,
+            'photos' => $gallery->photos()->paginate(perPage: 2)
+        ]);
     }
-
 }

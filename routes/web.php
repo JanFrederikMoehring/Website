@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\GalleryController;
 use App\Http\Controllers\GalleryOverviewController;
+use App\Http\Controllers\GalleryUploadController;
 use App\Http\Controllers\MakeGalleryController;
 use App\Http\Controllers\PhotoController;
 use App\Http\Controllers\PhotoOriginalController;
@@ -31,8 +32,13 @@ Route::middleware('auth')->group(function () {
     Route::get('/gallery', GalleryOverviewController::class)
         ->name('gallery.overview');
 
-    Route::get('/gallery/{galleryname}/{id}', GalleryController::class )
+    Route::get('/gallery/{gallery:gallery_slug}', GalleryController::class )
+        ->can('view', 'gallery')
         ->name('gallery');
+
+    Route::post('/gallery/{gallery:gallery_slug}/upload', GalleryUploadController::class )
+        ->can('view', 'gallery')
+        ->name('gallery.upload');
 
     Route::post('/gallery', MakeGalleryController::class)
         ->name('make.gallery');

@@ -1,0 +1,55 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Helper\Auth;
+use App\Models\Gallery;
+use App\Models\Photo;
+use Illuminate\Http\Request;
+use Illuminate\Support\Number;
+use Illuminate\Support\Str;
+use Illuminate\Validation\Rules\File;
+
+class GalleryUploadController
+{
+    public function __invoke(Gallery $gallery, Request $request)
+    {
+        $request->validate([
+            'uploads' => ['required',
+                File::image()
+                    ->min(1)
+                    ->max('5mb')]
+        ]);
+
+        $file = $request->file('uploads');
+
+        $fileForCover = $request->image('uploads')
+            ->cover(600, 600);
+
+        $uuid = Str::uuid();
+        $uuidName = $uuid . '.' . $file->getClientOriginalExtension();
+        $coverName = $uuid . '_cover.' . $file->getClientOriginalExtension();
+
+        $path = $file->storeAs('Images', $uuidName);
+        $coverPath = $fileForCover->storeAs('Images', $coverName);
+
+        $fileSize = Number::filesize($file->getSize());
+
+        $userID = Auth::getUser()->id;
+
+        $photo = new Photo();
+
+        $photo->user_id = $userID;
+        $photo->gallery_id = $gallery->id;
+        $photo->uuid_name = $uuidName;
+        $photo->original_name = $file->getClientOriginalName();
+        $photo->cover_name = $coverName;
+        $photo->mime_type = $file->getClientMimeType();
+        $photo->file_size = $fileSize;
+        $photo->path = $path;
+
+        $photo->save();
+
+        return back();
+    }
+}
