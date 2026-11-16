@@ -8,11 +8,9 @@
         </form>
 
     <div class="m-3">
-        @foreach (\App\Models\Gallery::query()
-                ->where('user_id', App\Helper\Auth::getUser()->id)
-                ->get() as $gallery)
+        @foreach ($galleries as $gallery)
             <a href="{{ route('gallery', [$gallery]) }}">
-                <x-card title="{{ $gallery->gallery_name }}" image="none">
+                <x-card title="{{ $gallery->gallery_name}}" image="none">
 
                 </x-card>
             </a>

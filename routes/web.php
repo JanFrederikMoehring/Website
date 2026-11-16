@@ -23,9 +23,6 @@ Route::middleware('auth')->group(function () {
     Route::get('/photos/original/{filename}', PhotoOriginalController::class)
         ->name('original.photos');
 
-    Route::post('/uploads', UploadController::class)
-        ->name('uploads');
-
     Route::get('/', IndexController::class)
         ->name('index');
 
@@ -38,7 +35,7 @@ Route::middleware('auth')->group(function () {
 
     Route::post('/gallery/{gallery:gallery_slug}/upload', GalleryUploadController::class )
         ->can('view', 'gallery')
-        ->name('gallery.upload');
+        ->name('uploads');
 
     Route::post('/gallery', MakeGalleryController::class)
         ->name('make.gallery');
