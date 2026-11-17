@@ -2,19 +2,31 @@
     <h1 class="m-4 text-xl font-serif font-bold">Welcome on my Website</h1>
 
     <div class="grid grid-cols-4 gap-20 flex justify-self-center">
-        <x-card title="Indien" image="https://images.pexels.com/photos/35095113/pexels-photo-35095113.jpeg">
+        <x-card title="Indien">
+            <x-slot:image>
+                <img src="https://images.pexels.com/photos/35095113/pexels-photo-35095113.jpeg" alt="">
+            </x-slot:image>
             Eine U-Bahn Station in Indien
         </x-card>
 
-        <x-card title="Schweiz" image="https://images.pexels.com/photos/39876037/pexels-photo-39876037.jpeg">
+        <x-card title="Schweiz">
+            <x-slot:image>
+                <img src="https://images.pexels.com/photos/39876037/pexels-photo-39876037.jpeg" alt="">
+            </x-slot:image>
             Die Alpen im Morgen
         </x-card>
 
-        <x-card title="Italien" image="https://images.pexels.com/photos/33244026/pexels-photo-33244026.jpeg">
+        <x-card title="Italien">
+            <x-slot:image>
+                <img src="https://images.pexels.com/photos/33244026/pexels-photo-33244026.jpeg" alt="">
+            </x-slot:image>
             Die Sonne über dem Mittelmeer
         </x-card>
 
-        <x-card title="Deutschland" image="https://images.pexels.com/photos/19738404/pexels-photo-19738404.jpeg">
+        <x-card title="Deutschland">
+            <x-slot:image>
+                <img src="https://images.pexels.com/photos/19738404/pexels-photo-19738404.jpeg" alt="">
+            </x-slot:image>
             Blick im Herbst auf die Nordsee
         </x-card>
     </div>

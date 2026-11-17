@@ -6,7 +6,9 @@
     </p>
 
     <div class="mx-3">
-        <img class="mx-auto" src="{{ $image }}" alt="">
+        <div class="mx-auto place-self-center" >
+            {{ $image }}
+        </div>
 
         <div class="flex justify-center text-center my-2">
             {{ $slot }}

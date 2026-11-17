@@ -3,6 +3,7 @@
 use App\Http\Controllers\GalleryController;
 use App\Http\Controllers\GalleryOverviewController;
 use App\Http\Controllers\GalleryUploadController;
+use App\Http\Controllers\GenerateCoverController;
 use App\Http\Controllers\MakeGalleryController;
 use App\Http\Controllers\PhotoController;
 use App\Http\Controllers\PhotoOriginalController;
@@ -28,6 +29,9 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/gallery', GalleryOverviewController::class)
         ->name('gallery.overview');
+
+    Route::get('/gallery/{gallery:gallery_slug}/cover', GenerateCoverController::class)
+        ->name('gallery.cover');
 
     Route::get('/gallery/{gallery:gallery_slug}', GalleryController::class )
         ->can('view', 'gallery')
