@@ -2,10 +2,19 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Support\Facades\DB;
+
 class PhotoController
 {
     public function __invoke()
     {
-        return view('photo');
+
+        $photos = DB::table('photos')
+            ->where('uuid_name', basename(request()->url()))
+            ->first();
+
+        return view('photo', [
+            'photo' => $photos
+        ]);
     }
 }

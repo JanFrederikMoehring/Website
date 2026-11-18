@@ -18,6 +18,7 @@ return new class extends Migration
             $table->string('mime_type');
             $table->string('file_size');
             $table->string('path');
+            $table->string('share_link_uuid')->nullable();
 
             $table->timestamps();
 

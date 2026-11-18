@@ -1,7 +1,10 @@
 <x-layout title="Login" header="no">
 
     <div class="grid place-items-center min-h-screen">
-        <x-card title="Login" image="https://images.pexels.com/photos/20487289/pexels-photo-20487289.jpeg">
+        <x-card title="Login">
+            <x-slot:image>
+                <img src="https://images.pexels.com/photos/20487289/pexels-photo-20487289.jpeg" alt="Old Computer">
+            </x-slot:image>
             <form method="POST" action="{{ route('login.attempt') }}" class="block">
                 @csrf
                <div>

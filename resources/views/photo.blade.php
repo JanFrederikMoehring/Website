@@ -1,10 +1,3 @@
-@php
-    $photo = DB::table('photos')
-    ->where('uuid_name', basename(request()->url()))
-    ->first();
-@endphp
-
-
 <x-layout title="{{ $photo->original_name }}">
 
     <div class="fixed grid grid-cols-4 h-screen w-screen m-3">
@@ -20,7 +13,7 @@
             <p>{{ $photo->created_at }}</p>
             <p>{{ $photo->file_size }}</p>
         </div>
-        <img class="max-h-[87vh] max-w-[44vw] outline-2 outline-offset-4 rounded col-span-2 col-start-3" src="{{ route('original.photos', ['filename' => basename(request()->url())])  }}">
+        <img class="max-h-[87vh] max-w-[44vw] outline-2 outline-offset-4 rounded col-span-2 col-start-3" src="{{ route('original.photos', ['filename' => $photo->uuid_name])  }}">
     </div>
 
 </x-layout>

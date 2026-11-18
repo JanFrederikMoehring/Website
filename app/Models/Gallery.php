@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property string $gallery_slug
  * @property string $user_id
  * @property string $shared_link
+ * @property string $share_link_uuid
  */
 class Gallery extends Model
 {

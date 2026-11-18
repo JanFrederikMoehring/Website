@@ -9,6 +9,7 @@ use App\Http\Controllers\PhotoController;
 use App\Http\Controllers\PhotoOriginalController;
 use App\Http\Controllers\IndexController;
 use App\Http\Controllers\JanFrederikController;
+use App\Http\Controllers\ShareLinkController;
 use App\Http\Controllers\UploadController;
 use App\Http\Controllers\LoginController;
 use Illuminate\Support\Facades\Route;
@@ -44,6 +45,9 @@ Route::middleware('auth')->group(function () {
     Route::post('/gallery', MakeGalleryController::class)
         ->name('make.gallery');
 });
+
+Route::get('/share-link/{shareLinkUuid}', ShareLinkController::class)
+    ->name('share.link');
 
 Route::view('/login', 'login')
     ->middleware('guest')

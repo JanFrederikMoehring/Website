@@ -14,6 +14,7 @@ use Illuminate\Database\Eloquent\Model;
  * @property string $mime_type
  * @property string $file_size
  * @property string $path
+ * @property string $share_link_uuid
  */
 class Photo extends Model
 {

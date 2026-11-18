@@ -9,8 +9,6 @@ class GalleryOverviewController
 {
     public function __invoke(Gallery $gallery, Photo $photo)
     {
-        #dd(Photo::all());
-
         return view('galleryoverview', [
             'galleries' => Gallery::all(),
             'photos' => Photo::all(),
