@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use App\Http\Controllers\GalleryController;
 use App\Http\Controllers\GalleryOverviewController;
 use App\Http\Controllers\GalleryUploadController;
@@ -10,13 +12,12 @@ use App\Http\Controllers\LoginController;
 use App\Http\Controllers\MakeGalleryController;
 use App\Http\Controllers\PhotoController;
 use App\Http\Controllers\PhotoOriginalController;
-use App\Http\Controllers\ShareLink\ShareLinkController;
 use App\Http\Controllers\ShareLink\GenerateShareLink;
+use App\Http\Controllers\ShareLink\ShareLinkController;
 use App\Http\Controllers\ShareLink\SharePhotoOriginalController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('auth')->group(function () {
-
     Route::get('/jan-frederik', JanFrederikController::class)
         ->name('jan-frederik');
 
@@ -41,11 +42,11 @@ Route::middleware('auth')->group(function () {
     Route::get('/gallery/{gallery:gallery_slug}/cover', GenerateCoverController::class)
         ->name('gallery.cover');
 
-    Route::get('/gallery/{gallery:gallery_slug}', GalleryController::class )
+    Route::get('/gallery/{gallery:gallery_slug}', GalleryController::class)
         ->can('view', 'gallery')
         ->name('gallery');
 
-    Route::post('/gallery/{gallery:gallery_slug}/upload', GalleryUploadController::class )
+    Route::post('/gallery/{gallery:gallery_slug}/upload', GalleryUploadController::class)
         ->can('view', 'gallery')
         ->name('uploads');
 
@@ -53,14 +54,12 @@ Route::middleware('auth')->group(function () {
         ->name('make.gallery');
 });
 
-Route::middleware('isShared')->group(function () {
+Route::get('/share-link/{shareLink:share_link_uuid}', ShareLinkController::class)
+    ->name('share.link');
 
-    Route::get('/share-link/{shareLink:share_link_uuid}', ShareLinkController::class)
-        ->name('share.link');
-
-    Route::get('/share-link/{shareLink:share_link_uuid}/original/{photo:uuid_name}', SharePhotoOriginalController::class)
-        ->name('shared.original.photos');
-});
+Route::get('/share-link/{shareLink:share_link_uuid}/original/{photo:uuid_name}', SharePhotoOriginalController::class)
+    ->name('shared.original.photos')
+    ->withoutScopedBindings();
 
 Route::view('/login', 'login')
     ->middleware('guest')
@@ -69,9 +68,10 @@ Route::view('/login', 'login')
 Route::post('/login', LoginController::class)
     ->name('login.attempt');
 
-Route::post('logout', function() {
+Route::post('logout', function () {
     Auth::guard('web')->logout();
     Session::invalidate();
     Session::regenerateToken();
+
     return back();
 })->name('logout');

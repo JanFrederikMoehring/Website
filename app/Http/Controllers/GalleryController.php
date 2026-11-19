@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Controllers;
 
 use App\Models\Gallery;
@@ -10,7 +12,7 @@ class GalleryController
     {
         return view('gallery', [
             'gallery' => $gallery,
-            'photos' => $gallery->photos()->paginate(perPage: 10)
+            'photos' => $gallery->photos()->paginate(perPage: 10),
         ]);
     }
 }

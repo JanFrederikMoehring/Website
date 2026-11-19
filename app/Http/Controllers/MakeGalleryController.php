@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Controllers;
 
 use App\Helper\Auth;
@@ -26,6 +28,5 @@ class MakeGalleryController
         $gallery->save();
 
         return redirect()->back();
-
     }
 }

@@ -1,7 +1,8 @@
 <?php
 
-return [
+declare(strict_types=1);
 
+return [
     /*
     |--------------------------------------------------------------------------
     | Default Image Driver
@@ -16,5 +17,4 @@ return [
     */
 
     'default' => env('IMAGE_DRIVER', 'gd'),
-
 ];

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Helper;
 
 use App\Models\User;
@@ -18,6 +20,5 @@ class Auth
         $user instanceof User ?? throw new \RuntimeException('User is not logged in');
 
         return $user;
-
     }
 }

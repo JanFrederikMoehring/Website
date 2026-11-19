@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Controllers;
 
 use Illuminate\Support\Facades\Auth;
@@ -26,11 +28,10 @@ class PhotoOriginalController
 
         if ((int) $userId !== Auth::id()) {
             return back()->withErrors([
-                'photo' => 'Youre not allowed to see this photo'
+                'photo' => 'Youre not allowed to see this photo',
             ]);
         }
 
         return Storage::disk('local')->response('Images/' . $filename);
-
     }
 }

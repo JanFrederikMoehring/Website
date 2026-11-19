@@ -1,39 +1,41 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Controllers\ShareLink;
 
 use App\Models\Gallery;
+use App\Models\Photo;
+use App\Models\ShareLink;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
-
 class ShareLinkController
 {
-    public function __invoke(Request $request, string $shareLink, Gallery $gallery) {
+    public function __invoke(ShareLink $shareLink)
+    {
+        if ($shareLink->photo_id !== null) {
+            $photo = Photo::query()->where('id', $shareLink->photo_id)->firstOrFail();
 
-        $photos =
-            DB::table('photos')
-                ->where('share_link_uuid', $shareLink)
-                ->first();
-
-        if ($photos !== null) {
             return view('sharedphoto', [
-                'photo' => $photos,
+                'photo' => $photo,
                 'shareLink' => $shareLink,
             ]);
         }
 
-        $gallery = Gallery::where('share_link_uuid', $shareLink)->first();
+        if ($shareLink->gallery_id !== null) {
+            $gallery = Gallery::query()->where('id', '=', $shareLink->gallery_id)->firstOrFail();
 
-        if ($gallery !== null) {
+            $photos = $gallery->photos()->paginate(perPage: 10);
+
+
             return view('sharedgallery', [
                 'gallery' => $gallery,
-                'photos' => $gallery->photos()->paginate(perPage: 10),
+                'photos' => $photos,
                 'shareLink' => $shareLink,
             ]);
         }
 
-        abort(404);
-
+        abort(500);
     }
 }

@@ -8,8 +8,8 @@
             <form method="POST" action="{{ route('login.attempt') }}" class="block">
                 @csrf
                <div>
-                   <x-textinput label="User" type="text" name="email"/>
-                   <x-textinput label="Password" type="password" name="password"/>
+                   <x-textinput label="User" type="text" name="email" value="{{ app()->isProduction() ? '' : 'admin@admin' }}" hello="world"/>
+                   <x-textinput label="Password" type="password" name="password" value="{{ app()->isProduction() ? '' : 'admin' }}"/>
                    <x-button variant="secondary" type="submit">Submit</x-button>
                    <br>
                    <x-error name="email"/>

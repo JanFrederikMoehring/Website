@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
@@ -20,5 +22,5 @@ class Photo extends Model
 {
     protected $table = 'photos';
 
-    #public $timestamps = false;
+    // public $timestamps = false;
 }

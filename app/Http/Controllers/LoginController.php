@@ -1,12 +1,13 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Controllers;
 
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
-use function PHPUnit\Framework\throwException;
 
 class LoginController extends Controller
 {
@@ -22,7 +23,7 @@ class LoginController extends Controller
             ]);
         } catch (\Illuminate\Validation\ValidationException) {
             return back()->withErrors([
-                'email' => 'Your have to enter a valid email and password'
+                'email' => 'Your have to enter a valid email and password',
             ])->onlyInput('email');
         }
 
@@ -33,7 +34,7 @@ class LoginController extends Controller
         }
 
         return back()->withErrors([
-            'email' => 'Your credentials are wrong'
+            'email' => 'Your credentials are wrong',
         ])->onlyInput('email');
     }
 }

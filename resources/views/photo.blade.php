@@ -17,6 +17,8 @@
                 Generate ShareLink
             </x-button>
 
+            {{ session('shareLink') }}
+
         </div>
         <img class="max-h-[87vh] max-w-[44vw] outline-2 outline-offset-4 rounded col-span-2 col-start-3" src="{{ route('original.photos', ['photo' => $photo->uuid_name])  }}">
     </div>
