@@ -13,16 +13,18 @@
         <x-error name="photo"/>
     </form>
 
+    <x-button type="link" variant="secondary" href="{{ route('generate.gallery.share.link', ['gallery' => $gallery]) }}">
+        Generate ShareLink
+    </x-button>
+
     <div class="grid grid-cols-4 gap-3 m-3">
         @foreach ($photos as $photo)
             <x-photo
-                cover="{{ route('original.photos', ['filename' => $photo->cover_name]) }}"
-                image="{{ route('photos', ['filename' => $photo->uuid_name]) }}">
+                cover="{{ route('original.photos', ['photo' => $photo->cover_name]) }}"
+                image="{{ route('photos', ['photo' => $photo->uuid_name]) }}">
             </x-photo>
         @endforeach
     </div>
-
-
 
     <div class="m-3">
         {{ $photos }}

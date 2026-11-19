@@ -4,14 +4,15 @@ use App\Http\Controllers\GalleryController;
 use App\Http\Controllers\GalleryOverviewController;
 use App\Http\Controllers\GalleryUploadController;
 use App\Http\Controllers\GenerateCoverController;
+use App\Http\Controllers\IndexController;
+use App\Http\Controllers\JanFrederikController;
+use App\Http\Controllers\LoginController;
 use App\Http\Controllers\MakeGalleryController;
 use App\Http\Controllers\PhotoController;
 use App\Http\Controllers\PhotoOriginalController;
-use App\Http\Controllers\IndexController;
-use App\Http\Controllers\JanFrederikController;
-use App\Http\Controllers\ShareLinkController;
-use App\Http\Controllers\UploadController;
-use App\Http\Controllers\LoginController;
+use App\Http\Controllers\ShareLink\ShareLinkController;
+use App\Http\Controllers\ShareLink\GenerateShareLink;
+use App\Http\Controllers\ShareLink\SharePhotoOriginalController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('auth')->group(function () {
@@ -19,14 +20,20 @@ Route::middleware('auth')->group(function () {
     Route::get('/jan-frederik', JanFrederikController::class)
         ->name('jan-frederik');
 
-    Route::get('/photos/{filename}', PhotoController::class)
+    Route::get('/photos/{photo}', PhotoController::class)
         ->name('photos');
 
-    Route::get('/photos/original/{filename}', PhotoOriginalController::class)
+    Route::get('/photos/original/{photo}', PhotoOriginalController::class)
         ->name('original.photos');
 
     Route::get('/', IndexController::class)
         ->name('index');
+
+    Route::get('/gallery/{gallery:gallery_slug}/generate-share-link', GenerateShareLink::class)
+        ->name('generate.gallery.share.link');
+
+    Route::get('/photos/{photo:uuid_name}/generate-share-link', GenerateShareLink::class)
+        ->name('generate.photo.share.link');
 
     Route::get('/gallery', GalleryOverviewController::class)
         ->name('gallery.overview');
@@ -46,8 +53,14 @@ Route::middleware('auth')->group(function () {
         ->name('make.gallery');
 });
 
-Route::get('/share-link/{shareLinkUuid}', ShareLinkController::class)
-    ->name('share.link');
+Route::middleware('isShared')->group(function () {
+
+    Route::get('/share-link/{shareLink:share_link_uuid}', ShareLinkController::class)
+        ->name('share.link');
+
+    Route::get('/share-link/{shareLink:share_link_uuid}/original/{photo:uuid_name}', SharePhotoOriginalController::class)
+        ->name('shared.original.photos');
+});
 
 Route::view('/login', 'login')
     ->middleware('guest')
