@@ -13,10 +13,6 @@
             <p>{{ $photo->created_at }}</p>
             <p>{{ $photo->file_size }}</p>
 
-            <x-button type="link" variant="secondary" href="{{ route('generate.photo.share.link', ['photo' => $photo->uuid_name]) }}">
-                Generate ShareLink
-            </x-button>
-
         </div>
         <img class="max-h-[87vh] max-w-[44vw] outline-2 outline-offset-4 rounded col-span-2 col-start-3" src="{{ route('shared.original.photos', ['shareLink' => $shareLink, 'photo' => $photo->uuid_name])  }}">
     </div>

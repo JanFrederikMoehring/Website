@@ -16,7 +16,6 @@ class ShareLinkController
                 ->where('share_link_uuid', $shareLink)
                 ->first();
 
-
         if ($photos !== null) {
             return view('sharedphoto', [
                 'photo' => $photos,
@@ -29,7 +28,7 @@ class ShareLinkController
         if ($gallery !== null) {
             return view('sharedgallery', [
                 'gallery' => $gallery,
-                'photos' => $gallery->photos()->paginate(perPage: 2),
+                'photos' => $gallery->photos()->paginate(perPage: 10),
                 'shareLink' => $shareLink,
             ]);
         }

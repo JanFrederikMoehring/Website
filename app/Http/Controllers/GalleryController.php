@@ -10,7 +10,7 @@ class GalleryController
     {
         return view('gallery', [
             'gallery' => $gallery,
-            'photos' => $gallery->photos()->paginate(perPage: 2)
+            'photos' => $gallery->photos()->paginate(perPage: 10)
         ]);
     }
 }

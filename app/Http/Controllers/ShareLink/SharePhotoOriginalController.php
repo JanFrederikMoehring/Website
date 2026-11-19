@@ -19,8 +19,6 @@ class SharePhotoOriginalController
             ->orWhere('cover_name', $photo)
             ->get();
 
-
-
         if ($image->isEmpty()) {
             abort(404);
         }

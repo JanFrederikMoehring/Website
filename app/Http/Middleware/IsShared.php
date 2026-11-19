@@ -25,16 +25,9 @@ class IsShared
             ->where('share_link_uuid', $requestShareLink)
             ->value('id');
 
-
-
-
         if ($shareLink === null) {
-            abort(500);
+            abort(404);
         }
-
-
-
-
 
         return $next($request);
     }

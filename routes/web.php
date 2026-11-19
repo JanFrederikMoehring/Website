@@ -73,5 +73,5 @@ Route::post('logout', function() {
     Auth::guard('web')->logout();
     Session::invalidate();
     Session::regenerateToken();
-    return redirect('/login');
+    return back();
 })->name('logout');
