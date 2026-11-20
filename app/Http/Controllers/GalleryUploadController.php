@@ -49,7 +49,6 @@ class GalleryUploadController
         $photo->mime_type = $file->getClientMimeType();
         $photo->file_size = $fileSize;
         $photo->path = $path;
-        $photo->share_link_uuid = null;
 
         $photo->save();
 

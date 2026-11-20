@@ -23,7 +23,6 @@ class MakeGalleryController
         $gallery->gallery_name = $galleryName;
         $gallery->gallery_slug = $gallerySlug;
         $gallery->user_id = $userID;
-        $gallery->share_link_uuid = null;
 
         $gallery->save();
 

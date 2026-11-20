@@ -14,7 +14,6 @@ return new class() extends Migration {
             $table->string('gallery_name');
             $table->string('gallery_slug');
             $table->unsignedBigInteger('user_id');
-            $table->string('share_link_uuid')->nullable();
 
             $table->timestamps();
 

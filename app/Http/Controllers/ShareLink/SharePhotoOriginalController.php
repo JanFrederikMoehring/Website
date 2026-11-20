@@ -45,7 +45,7 @@ class SharePhotoOriginalController
         }
 
         if ($shareLink->gallery_id !== null) {
-            $galleryPhotos = Gallery::query()->where('id', '=', $shareLink->gallery_id)->get();
+            $galleryPhotos = Photo::query()->where('gallery_id', '=', $shareLink->gallery_id)->get();
 
             foreach ($galleryPhotos as $galleryPhoto) {
                 $photos[] = $galleryPhoto;

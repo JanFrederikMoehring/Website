@@ -16,8 +16,8 @@
     <div class="grid grid-cols-4 gap-3 m-3">
         @foreach ($photos as $photo)
             <x-photo
-                cover="{{ route('shared.original.photos', ['shareLink' => $shareLink,'photo' => $photo->cover_name]) }}"
-                image="{{ route('photos', ['photo' => $photo->uuid_name]) }}">
+                cover="{{ route('shared.original.covers', ['shareLink' => $shareLink, 'photo' => $photo->cover_name]) }}"
+                image="{{ route('shared.original.photos', ['shareLink' => $shareLink, 'photo' => $photo->uuid_name]) }}">
             </x-photo>
         @endforeach
     </div>

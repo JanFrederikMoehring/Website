@@ -13,6 +13,7 @@ use App\Http\Controllers\MakeGalleryController;
 use App\Http\Controllers\PhotoController;
 use App\Http\Controllers\PhotoOriginalController;
 use App\Http\Controllers\ShareLink\GenerateShareLink;
+use App\Http\Controllers\ShareLink\ShareCoverOriginalController;
 use App\Http\Controllers\ShareLink\ShareLinkController;
 use App\Http\Controllers\ShareLink\SharePhotoOriginalController;
 use Illuminate\Support\Facades\Route;
@@ -59,6 +60,10 @@ Route::get('/share-link/{shareLink:share_link_uuid}', ShareLinkController::class
 
 Route::get('/share-link/{shareLink:share_link_uuid}/original/{photo:uuid_name}', SharePhotoOriginalController::class)
     ->name('shared.original.photos')
+    ->withoutScopedBindings();
+
+Route::get('/share-link/{shareLink:share_link_uuid}/cover/{photo:cover_name}', ShareCoverOriginalController::class)
+    ->name('shared.original.covers')
     ->withoutScopedBindings();
 
 Route::view('/login', 'login')

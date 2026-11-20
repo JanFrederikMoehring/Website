@@ -31,22 +31,6 @@ class GenerateShareLink
 
         $shareLink->save();
 
-        if ($gallery->id !== null) {
-            DB::table('galleries')
-                ->where('id', $gallery->id)
-                ->update([
-                    'share_link_uuid' => $shareLinkUuid,
-                ]);
-        }
-
-        if ($photo->id !== null) {
-            DB::table('photos')
-                ->where('id', $photo->id)
-                ->update([
-                    'share_link_uuid' => $shareLinkUuid,
-                ]);
-        }
-
         $shareLinkUrl = 'http://localhost:8000/share-link/' . $shareLinkUuid;
 
         return back()->with([
