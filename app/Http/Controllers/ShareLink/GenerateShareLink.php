@@ -31,7 +31,7 @@ class GenerateShareLink
 
         $shareLink->save();
 
-        $shareLinkUrl = 'http://localhost:8000/share-link/' . $shareLinkUuid;
+        $shareLinkUrl = request()->getSchemeAndHttpHost() . '/share-link/' . $shareLinkUuid;
 
         return back()->with([
             'shareLink' => $shareLinkUrl,

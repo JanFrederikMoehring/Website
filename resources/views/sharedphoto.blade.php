@@ -1,4 +1,4 @@
-<x-layout title="{{ $photo->original_name }}">
+<x-layout title="{{ $photo->original_name }}" header="no">
 
     <div class="fixed grid grid-cols-4 h-screen w-screen m-3">
         <div class="justify-items-end mx-3">

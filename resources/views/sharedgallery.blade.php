@@ -1,4 +1,4 @@
-<x-layout title="{{ $gallery->gallery_name }}">
+<x-layout title="{{ $gallery->gallery_name }}" header="no">
 
     <form action="{{ route('uploads', [$gallery->gallery_slug]) }}" method="POST" enctype="multipart/form-data">
         @csrf
