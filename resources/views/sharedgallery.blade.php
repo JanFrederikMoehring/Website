@@ -1,19 +1,24 @@
 <x-layout title="{{ $gallery->gallery_name }}" header="no">
 
-    <form action="{{ route('uploads', [$gallery->gallery_slug]) }}" method="POST" enctype="multipart/form-data">
+    <form action="{{ route('uploads', [$gallery->gallery_slug]) }}" method="POST" enctype="multipart/form-data" class="flex items-center min-w-0 w-1/4 mx-2 my-4 box-border gap-2">
         @csrf
 
-        <x-image-upload name="uploads" />
+        <div class="flex-1 min-w-0">
+            <x-image-upload name="uploads" />
+        </div>
 
-        <x-button type="submit" variant="secondary">
-            Upload
-        </x-button>
+        <div class="shrink-0 min-w-0">
+            <x-button type="submit" variant="primary">
+                Upload
+            </x-button>
+        </div>
+
 
         <x-error name="uploads"/>
         <x-error name="photo"/>
     </form>
 
-    <div class="grid grid-cols-4 gap-3 m-3">
+    <div class="grid sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 m-3">
         @foreach ($photos as $photo)
             <x-photo
                 cover="{{ route('shared.original.covers', ['shareLink' => $shareLink, 'photo' => $photo->cover_name]) }}"

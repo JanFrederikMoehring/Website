@@ -24,7 +24,7 @@
                 Gallery
             </x-button>
 
-            <form method="POST" action="{{ route('logout') }}" class="fixed top-0 right-0">
+            <form method="POST" action="{{ route('logout') }}" class="fixed top-1 right-4">
                 @csrf
                 <x-button variant="secondary" type="submit">
                     Logout
