@@ -1,28 +1,33 @@
 <x-layout title="{{ $gallery->gallery_name }}">
 
-    <div class="grid grid-cols-1 gap-2 w-1/4">
+    <div class="grid grid-cols-1 gap-2 w-1/4 min-w-0 mx-2 mt-10">
 
-        <form action="{{ route('uploads', [$gallery->gallery_slug]) }}" method="POST" enctype="multipart/form-data" class="grid grid-cols-2">
+        <form action="{{ route('uploads', [$gallery->gallery_slug]) }}" method="POST" enctype="multipart/form-data" class="flex items-center w-full min-w-0 box-border gap-2">
             @csrf
 
-            <x-image-upload name="uploads" />
+            <div class="flex-1 min-w-0">
+                <x-image-upload name="uploads" />
+            </div>
 
-            <x-button type="submit" variant="secondary">
-                Upload
-            </x-button>
+            <div class="shrink-0 min-w-0">
+                <x-button type="submit" variant="primary">
+                    Upload
+                </x-button>
+            </div>
+
 
             <x-error name="uploads"/>
             <x-error name="photo"/>
         </form>
 
-        <div>
-            <x-button type="link" variant="secondary" href="{{ route('generate.gallery.share.link', ['gallery' => $gallery]) }}">
+        <div class="flex w-full">
+            <x-button type="link" variant="primary" href="{{ route('generate.gallery.share.link', ['gallery' => $gallery]) }}">
                 Generate ShareLink
             </x-button>
         </div>
 
     </div>
-    <a class="m-3" href="{{ session('shareLink') }}">{{ session('shareLink') }}</a>
+    <a class="m-2" href="{{ session('shareLink') }}">{{ session('shareLink') }}</a>
 
     <div class="grid grid-cols-4 gap-3 m-3">
         @foreach ($photos as $photo)

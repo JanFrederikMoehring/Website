@@ -2,11 +2,11 @@
 
 @php
     if ($variant === 'primary') {
-        $styling = 'border py-2 px-3 rounded-full font-semibold font-serif bg-white';
+        $styling = 'border py-2 px-3 rounded-full font-semibold font-serif bg-white shadow-md w-full min-w-0';
         }
 
     if ($variant === 'secondary') {
-        $styling = 'm-2 border py-2 px-3 rounded-full font-semibold font-serif bg-white shadow-md';
+        $styling = 'm-2 border py-2 px-3 rounded-full font-semibold font-serif bg-white shadow-md w-full min-w-0';
     }
 
 @endphp
