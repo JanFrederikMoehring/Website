@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Http\Controllers\DeleteGalleryController;
 use App\Http\Controllers\GalleryController;
 use App\Http\Controllers\GalleryOverviewController;
 use App\Http\Controllers\GalleryUploadController;
@@ -46,6 +47,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/gallery/{gallery:gallery_slug}', GalleryController::class)
         ->can('view', 'gallery')
         ->name('gallery');
+
+    Route::get('/gallery/{gallery:gallery_slug}/delete', DeleteGalleryController::class)
+        ->name('delete.gallery');
 
     Route::post('/gallery/{gallery:gallery_slug}/upload', GalleryUploadController::class)
         ->can('view', 'gallery')

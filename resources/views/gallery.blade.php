@@ -26,6 +26,12 @@
             </x-button>
         </div>
 
+        <div class="flex w-full">
+            <x-button type="link" variant="primary" href="{{ route('delete.gallery', ['gallery' => $gallery]) }}">
+                Delete Gallery
+            </x-button>
+        </div>
+
     </div>
     <a class="m-2" href="{{ session('shareLink') }}">{{ session('shareLink') }}</a>
 

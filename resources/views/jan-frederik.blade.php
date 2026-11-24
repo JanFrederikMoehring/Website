@@ -1,7 +1,7 @@
 <x-layout title="Jan-Frederik">
     <h1 class="m-4 text-xl font-serif font-bold">Welcome on my Website</h1>
 
-    <div class="grid grid-cols-4 gap-20 flex justify-self-center">
+    <div class="grid sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-20 flex justify-self-center">
         <x-card title="Indien">
             <x-slot:image>
                 <img src="https://images.pexels.com/photos/35095113/pexels-photo-35095113.jpeg" alt="">
