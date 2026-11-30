@@ -7,8 +7,6 @@ namespace App\Http\Controllers\ShareLink;
 use App\Models\Gallery;
 use App\Models\Photo;
 use App\Models\ShareLink;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 
 class ShareLinkController
 {
@@ -27,7 +25,6 @@ class ShareLinkController
             $gallery = Gallery::query()->where('id', '=', $shareLink->gallery_id)->firstOrFail();
 
             $photos = $gallery->photos()->paginate(perPage: 10);
-
 
             return view('sharedgallery', [
                 'gallery' => $gallery,

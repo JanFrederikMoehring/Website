@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\ShareLink;
 
-use App\Models\Gallery;
 use App\Models\Photo;
 use App\Models\ShareLink;
 use Illuminate\Support\Facades\Storage;

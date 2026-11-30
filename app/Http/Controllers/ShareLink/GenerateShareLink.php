@@ -8,7 +8,6 @@ use App\Helper\Auth;
 use App\Models\Gallery;
 use App\Models\Photo;
 use App\Models\ShareLink;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
 class GenerateShareLink

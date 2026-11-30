@@ -13,12 +13,18 @@ class Auth
         return self::findUser() ?? throw new \RuntimeException('User is not logged in');
     }
 
-    public static function findUser(): User
+    public static function findUser(): ?User
     {
         $user = \Illuminate\Support\Facades\Auth::user();
 
-        $user instanceof User ?? throw new \RuntimeException('User is not logged in');
+        if ($user === null) {
+            return null;
+        }
 
-        return $user;
+        if ($user instanceof User) {
+            return $user;
+        }
+
+        throw new \Exception('Hilfe, das sollte niemals passieren');
     }
 }
