@@ -27,7 +27,7 @@ class LoginController extends Controller
             ])->onlyInput('email');
         }
 
-        if (Auth::attempt($credentials)) {
+        if (Auth::attempt([$credentials])) {
             $request->session()->regenerate();
 
             return redirect()->intended('jan-frederik');

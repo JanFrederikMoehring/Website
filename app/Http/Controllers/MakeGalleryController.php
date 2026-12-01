@@ -13,7 +13,7 @@ class MakeGalleryController
 {
     public function __invoke(Request $request): \Illuminate\Http\RedirectResponse
     {
-        $galleryName = $request->Gallery;
+        $galleryName = $request->string('gallery')->trim()->toString();
         $gallerySlug = Str::slug($galleryName);
 
         $userID = Auth::getUser()->id;

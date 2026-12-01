@@ -2,7 +2,7 @@
 
         <form method="POST" action="{{ route('make.gallery') }}" class="w-xs m-3 p-3 border rounded">
             <div class="flex flex-col">
-                <x-textinput label="New Gallery" type="text" name="Gallery"/>
+                <x-textinput label="New Gallery" type="text" name="gallery"/>
                 <x-button variant="primary" type="submit">Submit</x-button>
             </div>
         </form>
