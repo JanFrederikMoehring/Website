@@ -7,10 +7,11 @@ namespace App\Http\Controllers\ShareLink;
 use App\Models\Gallery;
 use App\Models\Photo;
 use App\Models\ShareLink;
+use Illuminate\View\View;
 
 class ShareLinkController
 {
-    public function __invoke(ShareLink $shareLink)
+    public function __invoke(ShareLink $shareLink): View
     {
         if ($shareLink->photo_id !== null) {
             $photo = Photo::query()->where('id', $shareLink->photo_id)->firstOrFail();

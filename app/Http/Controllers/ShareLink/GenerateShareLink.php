@@ -8,11 +8,12 @@ use App\Helper\Auth;
 use App\Models\Gallery;
 use App\Models\Photo;
 use App\Models\ShareLink;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Str;
 
 class GenerateShareLink
 {
-    public function __invoke(Gallery $gallery, Photo $photo)
+    public function __invoke(Gallery $gallery, Photo $photo): RedirectResponse
     {
         $shareLinkUuid = Str::uuid()->toString();
 

@@ -7,10 +7,11 @@ namespace App\Http\Controllers\ShareLink;
 use App\Models\Photo;
 use App\Models\ShareLink;
 use Illuminate\Support\Facades\Storage;
+use Symfony\Component\HttpFoundation\Response;
 
 class ShareCoverOriginalController
 {
-    public function __invoke(ShareLink $shareLink, Photo $photo)
+    public function __invoke(ShareLink $shareLink, Photo $photo): Response
     {
         $photos = $this->getPhotos($shareLink);
 

@@ -7,6 +7,7 @@ namespace App\Http\Controllers;
 use App\Helper\Auth;
 use App\Models\Gallery;
 use App\Models\Photo;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Number;
 use Illuminate\Support\Str;
@@ -14,7 +15,7 @@ use Illuminate\Validation\Rules\File;
 
 class GalleryUploadController
 {
-    public function __invoke(Gallery $gallery, Request $request)
+    public function __invoke(Gallery $gallery, Request $request): RedirectResponse
     {
         $request->validate([
             'uploads' => ['required',
