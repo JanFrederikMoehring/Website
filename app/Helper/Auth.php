@@ -21,10 +21,10 @@ class Auth
             return null;
         }
 
-        if ($user instanceof User) {
-            return $user;
-        }
+        // if ($user instanceof User) {
+        //    return $user;
+        // }
 
-        throw new \Exception('Hilfe, das sollte niemals passieren');
+        return $user;
     }
 }

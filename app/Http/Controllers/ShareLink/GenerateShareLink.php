@@ -14,17 +14,17 @@ class GenerateShareLink
 {
     public function __invoke(Gallery $gallery, Photo $photo)
     {
-        $shareLinkUuid = Str::uuid();
+        $shareLinkUuid = Str::uuid()->toString();
 
         $shareLink = new ShareLink();
         $shareLink->share_link_uuid = $shareLinkUuid;
         $shareLink->user_id = Auth::getUser()->id;
 
-        if ($gallery->id !== null) {
+        if ($gallery->exists) {
             $shareLink->gallery_id = $gallery->id;
         }
 
-        if ($photo->id !== null) {
+        if ($photo->exists) {
             $shareLink->photo_id = $photo->id;
         }
 

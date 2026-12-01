@@ -9,9 +9,9 @@ use Illuminate\Database\Eloquent\Model;
 /**
  * @property-read int $id
  * @property string $share_link_uuid
- * @property string $user_id
- * @property ?string $gallery_id
- * @property ?string $photo_id
+ * @property int $user_id
+ * @property ?int $gallery_id
+ * @property ?int $photo_id
  */
 class ShareLink extends Model
 {

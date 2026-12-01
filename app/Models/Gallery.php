@@ -7,6 +7,7 @@ namespace App\Models;
 use App\Helper\Auth;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Collection;
 
 /**
  * @property-read int $id
@@ -14,6 +15,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property string $gallery_slug
  * @property int $user_id
  * @property string $shared_link
+ * @property Collection<int, Photo> $photos
  */
 class Gallery extends Model
 {
@@ -21,6 +23,9 @@ class Gallery extends Model
 
     // public $timestamps = false;
 
+    /**
+     * @return HasMany<Photo, $this>
+     */
     public function photos(): HasMany
     {
         return $this->hasMany(Photo::class);
