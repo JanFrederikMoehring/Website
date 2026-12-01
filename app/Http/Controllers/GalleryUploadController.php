@@ -26,6 +26,10 @@ class GalleryUploadController
 
         $file = $request->file('uploads');
 
+        if ($request->image('uploads') === null) {
+            abort(500);
+        }
+
         $fileForCover = $request->image('uploads')
             ->cover(600, 600);
 
@@ -34,6 +38,9 @@ class GalleryUploadController
         $coverName = $uuid . '_cover.' . $file->getClientOriginalExtension();
 
         $path = $file->storeAs('Images', $uuidName);
+        if ($path === false) {
+            abort(500);
+        }
         $coverPath = $fileForCover->storeAs('Images', $coverName);
 
         $fileSize = Number::filesize($file->getSize());
