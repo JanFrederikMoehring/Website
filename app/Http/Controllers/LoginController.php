@@ -8,6 +8,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
+use Webmozart\Assert\Assert;
 
 class LoginController extends Controller
 {
@@ -27,7 +28,11 @@ class LoginController extends Controller
             ])->onlyInput('email');
         }
 
-        if (Auth::attempt([$credentials])) {
+        // if (isArray($credentials) === array);
+
+        $credentialsArray = Assert::isArray($credentials, 'The credentials must be an array');
+
+        if (Auth::attempt($credentialsArray)) {
             $request->session()->regenerate();
 
             return redirect()->intended('jan-frederik');
