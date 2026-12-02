@@ -13,6 +13,7 @@
                    <x-button variant="secondary" type="submit">Submit</x-button>
                    <br>
                    <x-error name="email"/>
+                   <x-error name="credential"/>
                </div>
             </form>
         </x-card>

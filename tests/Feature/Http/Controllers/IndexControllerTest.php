@@ -1,14 +1,14 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Tests\Feature\Http\Controllers;
 
 use App\Models\User;
-use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class IndexControllerTest extends TestCase
 {
-
     public function testNotLoggedInRedirectsToLoginPage(): void
     {
         $this->get(route('index'))->assertRedirectToRoute('login');
@@ -20,5 +20,4 @@ class IndexControllerTest extends TestCase
 
         $this->actingAs($user)->get(route('index'))->assertOk()->assertViewIs('welcome');
     }
-
 }

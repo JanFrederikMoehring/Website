@@ -24,7 +24,7 @@ class LoginSubmitController
             ]);
         } catch (ValidationException) {
             return back()->withErrors([
-                'email' => 'Your have to enter a valid email and password',
+                'email' => 'You have to enter a valid email and password',
             ])->onlyInput('email');
         }
 
@@ -37,7 +37,7 @@ class LoginSubmitController
         }
 
         return back()->withErrors([
-            'email' => 'Your credentials are wrong',
+            'credential' => 'Your credentials are wrong',
         ])->onlyInput('email');
     }
 }

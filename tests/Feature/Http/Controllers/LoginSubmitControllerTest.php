@@ -1,12 +1,24 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Tests\Feature\Http\Controllers;
 
 use App\Models\User;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
 class LoginSubmitControllerTest extends TestCase
 {
+    public static function emailProvider(): array
+    {
+        return [
+            ['wrongEmail'],
+            [''],
+            ['@mail.de'],
+        ];
+    }
+
     public function testWhenUserLogsInGetsLoggedIn(): void
     {
         $user = User::factory()->create();
@@ -19,7 +31,22 @@ class LoginSubmitControllerTest extends TestCase
         ])->assertRedirectToRoute('jan-frederik');
 
         $this->assertAuthenticatedAs($user);
-
     }
 
+    #[DataProvider('emailProvider')]
+    public function testEmailAndPasswordIsNotValid($emailProvider): void
+    {
+        $this->post(route('login.attempt'), [
+            'email' => $emailProvider,
+            'password' => 'password'
+        ])->assertRedirectBackWithErrors('email')->assertSessionMissingInput('password');
+    }
+
+    public function testCredentialsAreWrong(): void
+    {
+        $this->post(route('login.attempt'), [
+            'email' => 'test@test',
+            'password' => 'password',
+        ])->assertRedirectBackWithErrors('credential')->assertSessionMissingInput('password');
+    }
 }
