@@ -10,6 +10,7 @@ use App\Http\Controllers\GenerateCoverController;
 use App\Http\Controllers\IndexController;
 use App\Http\Controllers\JanFrederikController;
 use App\Http\Controllers\LoginController;
+use App\Http\Controllers\LoginSubmitController;
 use App\Http\Controllers\MakeGalleryController;
 use App\Http\Controllers\PhotoController;
 use App\Http\Controllers\PhotoOriginalController;
@@ -70,11 +71,11 @@ Route::get('/share-link/{shareLink:share_link_uuid}/cover/{photo:cover_name}', S
     ->name('shared.original.covers')
     ->withoutScopedBindings();
 
-Route::view('/login', 'login')
+Route::get('/login', LoginController::class)
     ->middleware('guest')
     ->name('login');
 
-Route::post('/login', LoginController::class)
+Route::post('/login', LoginSubmitController::class)
     ->name('login.attempt');
 
 Route::post('logout', function () {
