@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\Models;
 
 use App\Helper\Auth;
+use Database\Factories\GalleryFactory;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Collection;
@@ -19,6 +21,9 @@ use Illuminate\Support\Collection;
  */
 class Gallery extends Model
 {
+    /** @use HasFactory<GalleryFactory> */
+    use HasFactory;
+
     protected $table = 'galleries';
 
     // public $timestamps = false;

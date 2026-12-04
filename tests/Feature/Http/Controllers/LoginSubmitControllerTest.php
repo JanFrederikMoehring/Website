@@ -38,7 +38,7 @@ class LoginSubmitControllerTest extends TestCase
     {
         $this->post(route('login.attempt'), [
             'email' => $emailProvider,
-            'password' => 'password'
+            'password' => 'password',
         ])->assertRedirectBackWithErrors('email')->assertSessionMissingInput('password');
     }
 
