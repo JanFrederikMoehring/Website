@@ -32,7 +32,7 @@ class PhotoFactory extends Factory
             'original_name' => $photo,
             'cover_name' => $uuid . '_cover.jpg',
             'mime_type' => 'image/jpeg',
-            'file_size' => random_int(100, 999) . ' KB',
+            'file_size' => 5242880,
             'path' => 'Images/' . $uuid . '.jpg',
         ];
     }
