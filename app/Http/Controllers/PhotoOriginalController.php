@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
-use App\Models\Photo;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
@@ -14,20 +13,14 @@ class PhotoOriginalController
 {
     public function __invoke(string $filename): Response
     {
+        // dd('Hello');
+
         $image = DB::table('photos')
             ->where('uuid_name', $filename)
             ->orWhere('cover_name', $filename)
-            ->get();
+            ->firstOrFail();
 
-        $userId = Photo::where('uuid_name', $filename)
-            ->orWhere('cover_name', $filename)
-            ->value('user_id');
-
-        if ($image->isEmpty()) {
-            abort(404);
-        }
-
-        if ($userId !== Auth::id()) {
+        if ($image->user_id !== Auth::id()) {
             abort(403);
         }
 

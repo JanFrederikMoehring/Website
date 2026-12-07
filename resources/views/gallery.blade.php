@@ -15,7 +15,6 @@
                 </x-button>
             </div>
 
-
             <x-error name="uploads"/>
             <x-error name="photo"/>
         </form>
@@ -34,6 +33,12 @@
 
     </div>
     <a class="m-2" href="{{ session('shareLink') }}">{{ session('shareLink') }}</a>
+
+    {{-- @php
+    foreach ($photos as $photo) {
+        echo $photo->cover_name;
+    }
+@endphp --}}
 
     <div class="grid sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 m-3">
         @foreach ($photos as $photo)

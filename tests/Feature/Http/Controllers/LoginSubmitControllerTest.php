@@ -10,6 +10,9 @@ use Tests\TestCase;
 
 class LoginSubmitControllerTest extends TestCase
 {
+    /**
+     * @return array<array<string>>
+     */
     public static function emailProvider(): array
     {
         return [
@@ -34,7 +37,7 @@ class LoginSubmitControllerTest extends TestCase
     }
 
     #[DataProvider('emailProvider')]
-    public function testEmailAndPasswordIsNotValid($emailProvider): void
+    public function testEmailAndPasswordIsNotValid(string $emailProvider): void
     {
         $this->post(route('login.attempt'), [
             'email' => $emailProvider,

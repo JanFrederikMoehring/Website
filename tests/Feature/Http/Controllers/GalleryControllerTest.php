@@ -15,7 +15,7 @@ class GalleryControllerTest extends TestCase
         $user = User::factory()->create();
 
         $gallery = Gallery::factory()->create([
-            'user_id' => $user->id
+            'user_id' => $user->id,
         ]);
 
         $this->actingAs($user)->get(route('gallery', ['gallery' => $gallery]))->assertOk();
