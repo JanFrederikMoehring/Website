@@ -20,7 +20,7 @@ class PhotoOriginalController
             ->orWhere('cover_name', $filename)
             ->firstOrFail();
 
-        if ($image->user_id !== Auth::id()) {
+        if ($image->user_id != Auth::id()) {
             abort(403);
         }
 
