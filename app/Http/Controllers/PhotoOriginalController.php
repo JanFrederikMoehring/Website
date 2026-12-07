@@ -13,8 +13,6 @@ class PhotoOriginalController
 {
     public function __invoke(string $filename): Response
     {
-        // dd('Hello');
-
         $image = DB::table('photos')
             ->where('uuid_name', $filename)
             ->orWhere('cover_name', $filename)

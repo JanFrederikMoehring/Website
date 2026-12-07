@@ -11,10 +11,6 @@ class JanFrederikController
 {
     public function __invoke(Request $request): View
     {
-        $name = $request->input('name');
-
-        return view('jan-frederik', [
-            'name' => $name,
-        ]);
+        return view('jan-frederik');
     }
 }
