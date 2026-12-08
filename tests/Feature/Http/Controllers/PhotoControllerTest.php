@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Tests\Feature\Http\Controllers;
 
 use App\Models\Photo;
@@ -17,5 +19,4 @@ class PhotoControllerTest extends TestCase
 
         $this->actingAs($user)->get(route('photos', ['photo' => $photo->uuid_name]))->assertOk()->assertViewIs('photo');
     }
-
 }

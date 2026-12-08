@@ -13,12 +13,20 @@ class DeleteGalleryController
     public function __invoke(Gallery $gallery): RedirectResponse
     {
         foreach ($gallery->photos as $photo) {
-            Storage::delete('Images/' . $photo->uuid_name);
-            Storage::delete('Images/' . $photo->cover_name);
-            $photo->delete();
+            if (Storage::delete('Images/' . $photo->uuid_name) === false) {
+                abort(500);
+            }
+            if (Storage::delete('Images/' . $photo->cover_name) === false) {
+                abort(500);
+            }
+            if ($photo->delete() === false) {
+                abort(500);
+            }
         }
 
-        $gallery->delete();
+        if ($gallery->delete() === false) {
+            abort(500);
+        }
 
         return to_route('gallery.overview');
     }
