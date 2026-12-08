@@ -13,6 +13,6 @@ class JanFrederikControllerTest extends TestCase
     {
         $user = User::factory()->create();
 
-        $this->actingAs($user)->get(route('jan-frederik'))->assertOk();
+        $this->actingAs($user)->get(route('jan-frederik'))->assertOk()->assertViewIs('jan-frederik');
     }
 }
