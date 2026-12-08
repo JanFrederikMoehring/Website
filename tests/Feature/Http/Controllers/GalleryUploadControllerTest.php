@@ -8,7 +8,7 @@ use Tests\TestCase;
 
 class GalleryUploadControllerTest extends TestCase
 {
-    public function testAssertOk(): void
+    public function testAssertRedirectBack(): void
     {
         $user = User::factory()->create();
 
@@ -17,5 +17,12 @@ class GalleryUploadControllerTest extends TestCase
         ]);
 
         $this->actingAs($user)->post(route('uploads', ['gallery' => $gallery]))->assertRedirectBack();
+    }
+
+    public function testGalleryNotFound(): void
+    {
+        $user = User::factory()->create();
+
+        $this->actingAs($user)->post(route('uploads', ['gallery' => 'Hallo']))->assertNotFound();
     }
 }
