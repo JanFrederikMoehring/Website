@@ -8,7 +8,7 @@
         </h1>
 
         <h2 class="text-2xl font-serif font-semibold text-gray-900 mb-4">
-            Share Your Memories
+            Share Your Memories!
         </h2>
 
         <p class="leading-8 mb-8">
