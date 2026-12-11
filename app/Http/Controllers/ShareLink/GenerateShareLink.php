@@ -9,27 +9,46 @@ use App\Models\Gallery;
 use App\Models\Photo;
 use App\Models\ShareLink;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
 class GenerateShareLink
 {
     public function __invoke(Gallery $gallery, Photo $photo): RedirectResponse
     {
-        $shareLinkUuid = Str::uuid()->toString();
-
-        $shareLink = new ShareLink();
-        $shareLink->share_link_uuid = $shareLinkUuid;
-        $shareLink->user_id = Auth::getUser()->id;
-
         if ($gallery->exists) {
-            $shareLink->gallery_id = $gallery->id;
+            $existingShareLinkUuid = DB::table('share_links')
+                ->where('gallery_id', $gallery->id)
+                ->value('share_link_uuid');
+
+            if ($existingShareLinkUuid === null) {
+                $shareLinkUuid = Str::uuid()->toString();
+                $shareLink = new ShareLink();
+                $shareLink->share_link_uuid = $shareLinkUuid;
+                $shareLink->user_id = Auth::getUser()->id;
+                $shareLink->gallery_id = $gallery->id;
+                $shareLink->save();
+            } else {
+                $shareLinkUuid = $existingShareLinkUuid;
+            }
         }
 
         if ($photo->exists) {
-            $shareLink->photo_id = $photo->id;
-        }
+            $existingShareLinkUuid = DB::table('share_links')
+                ->where('photo_id', $photo->id)
+                ->value('share_link_uuid');
 
-        $shareLink->save();
+            if ($existingShareLinkUuid === null) {
+                $shareLinkUuid = Str::uuid()->toString();
+                $shareLink = new ShareLink();
+                $shareLink->share_link_uuid = $shareLinkUuid;
+                $shareLink->user_id = Auth::getUser()->id;
+                $shareLink->photo_id = $photo->id;
+                $shareLink->save();
+            } else {
+                    $shareLinkUuid = $existingShareLinkUuid;
+                }
+        }
 
         $shareLinkUrl = request()->getSchemeAndHttpHost() . '/share-link/' . $shareLinkUuid;
 
