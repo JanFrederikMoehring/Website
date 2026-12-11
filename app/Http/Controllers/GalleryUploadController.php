@@ -19,9 +19,10 @@ class GalleryUploadController
     {
         $request->validate([
             'uploads' => ['required',
-                File::types(['jpg', 'jpeg', 'png', 'webp', 'heic', 'heif'])
+                File::image()
                     ->min(1)
-                    ->max('5mb')],
+                    ->max(5120)
+                    ->types(['jpg', 'jpeg', 'png', 'webp', 'heic', 'heif'])],
         ]);
 
         $file = $request->file('uploads');
