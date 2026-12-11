@@ -52,13 +52,13 @@ Route::middleware('auth')->group(function () {
     Route::get('/gallery/{gallery:gallery_slug}/delete', DeleteGalleryController::class)
         ->name('delete.gallery');
 
-    Route::post('/gallery/{gallery:gallery_slug}/upload', GalleryUploadController::class)
-        ->can('view', 'gallery')
-        ->name('uploads');
-
     Route::post('/gallery', MakeGalleryController::class)
         ->name('make.gallery');
 });
+
+Route::post('/gallery/{gallery:gallery_slug}/upload', GalleryUploadController::class)
+    ->can('view', 'gallery')
+    ->name('uploads');
 
 Route::get('/share-link/{shareLink:share_link_uuid}', ShareLinkController::class)
     ->name('share.link');
