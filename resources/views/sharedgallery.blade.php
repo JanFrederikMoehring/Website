@@ -1,6 +1,6 @@
 <x-layout title="{{ $gallery->gallery_name }}" header="no">
 
-    <form action="{{ route('shared.uploads', [$gallery->gallery_slug]) }}" method="POST" enctype="multipart/form-data" class="flex items-center min-w-0 w-1/4 mx-2 my-4 box-border gap-2">
+    <form action="{{ route('shared.uploads', [$gallery->shared_link]) }}" method="POST" enctype="multipart/form-data" class="flex items-center min-w-0 w-1/4 mx-2 my-4 box-border gap-2">
         @csrf
 
         <div class="flex-1 min-w-0">
