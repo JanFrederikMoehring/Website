@@ -16,6 +16,7 @@ use App\Http\Controllers\PhotoController;
 use App\Http\Controllers\PhotoOriginalController;
 use App\Http\Controllers\ShareLink\GenerateShareLink;
 use App\Http\Controllers\ShareLink\ShareCoverOriginalController;
+use App\Http\Controllers\ShareLink\SharedGalleryUploadController;
 use App\Http\Controllers\ShareLink\ShareLinkController;
 use App\Http\Controllers\ShareLink\SharePhotoOriginalController;
 use Illuminate\Support\Facades\Route;
@@ -52,13 +53,17 @@ Route::middleware('auth')->group(function () {
     Route::get('/gallery/{gallery:gallery_slug}/delete', DeleteGalleryController::class)
         ->name('delete.gallery');
 
+    Route::post('/gallery/{gallery:gallery_slug}/upload', GalleryUploadController::class)
+        ->can('view', 'gallery')
+        ->name('uploads');
+
     Route::post('/gallery', MakeGalleryController::class)
         ->name('make.gallery');
 });
 
-Route::post('/gallery/{gallery:gallery_slug}/upload', GalleryUploadController::class)
+Route::post('/gallery/{gallery:gallery_slug}/shared-upload', SharedGalleryUploadController::class)
     ->can('view', 'gallery')
-    ->name('uploads');
+    ->name('shared.uploads');
 
 Route::get('/share-link/{shareLink:share_link_uuid}', ShareLinkController::class)
     ->name('share.link');
