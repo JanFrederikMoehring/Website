@@ -4,7 +4,7 @@
     <div class="px-6 py-12 text-left text-gray-700">
 
         <h1 class="text-5xl font-serif font-bold text-gray-900 mb-12">
-            Welcome to <br> PhotoShare
+            Welcome to PhotoShare <br> The new Platform
         </h1>
 
         <h2 class="text-2xl font-serif font-semibold text-gray-900 mb-4">
