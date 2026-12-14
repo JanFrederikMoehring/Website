@@ -34,8 +34,7 @@ class SharedGalleryUploadController
         }
 
         $fileForCover = $request->image('uploads')
-            ->cover(600, 600)
-            ->toWebp();
+            ->cover(600, 600);
 
         $uuid = Str::uuid();
         $uuidName = $uuid . '.' . $file->getClientOriginalExtension();
@@ -45,7 +44,10 @@ class SharedGalleryUploadController
         if ($path === false) {
             abort(500);
         }
-        $coverPath = $fileForCover->storeAs('Images', $coverName);
+        $coverPath = $fileForCover->toJpeg(85)->storeAs('Images', $coverName);
+        if ($coverPath === false) {
+            abort(500);
+        }
 
         $fileSize = Number::filesize($file->getSize());
 
