@@ -16,9 +16,7 @@ class GenerateShareLink
 {
     public function __invoke(Gallery $gallery, Photo $photo): RedirectResponse
     {
-//        if ($gallery->exists) {
-//            dd('Gallery exists');
-//        }
+        $shareLinkUuid = 'No Share-Link-Uuid exists';
 
         if ($gallery->exists) {
             $existingShareLinkUuid = DB::table('share_links')
@@ -50,8 +48,12 @@ class GenerateShareLink
                 $shareLink->photo_id = $photo->id;
                 $shareLink->save();
             } else {
-                    $shareLinkUuid = $existingShareLinkUuid;
-                }
+                $shareLinkUuid = $existingShareLinkUuid;
+            }
+        }
+
+        if (!is_string($shareLinkUuid)) {
+            abort(500);
         }
 
         $shareLinkUrl = request()->getSchemeAndHttpHost() . '/share-link/' . $shareLinkUuid;

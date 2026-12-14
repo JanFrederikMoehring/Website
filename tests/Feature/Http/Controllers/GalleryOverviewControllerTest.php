@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Tests\Feature\Http\Controllers;
 
 use App\Models\Gallery;
@@ -19,5 +21,4 @@ class GalleryOverviewControllerTest extends TestCase
 
         $this->actingAs($user)->get(route('gallery.overview', ['galleries' => $gallery, 'photos' => $photo]))->assertOk();
     }
-
 }

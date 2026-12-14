@@ -4,13 +4,11 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\ShareLink;
 
-use App\Helper\Auth;
 use App\Models\Gallery;
 use App\Models\Photo;
 use App\Models\ShareLink;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Number;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rules\File;
@@ -42,26 +40,24 @@ class SharedGalleryUploadController
 
         $path = $file->storeAs('Images', $uuidName);
         if ($path === false) {
-            abort(500);
+            abort(501);
         }
-        $coverPath = $fileForCover->toJpeg(85)->storeAs('Images', $coverName);
+        $coverPath = $fileForCover->toJpeg()->storeAs('Images', $coverName);
         if ($coverPath === false) {
-            abort(500);
+            abort(505);
         }
 
         $fileSize = Number::filesize($file->getSize());
 
-        $gallery = DB::table('galleries')
-            ->where('id', $shareLink->gallery_id)
-            ->firstOrFail();
-
-
-        # $userID = Auth::getUser()->id;
+        $galleryId = $shareLink->gallery_id;
+        if (!is_int($galleryId)) {
+            abort(404);
+        }
 
         $photo = new Photo();
 
         $photo->user_id = null;
-        $photo->gallery_id = $shareLink->gallery_id;
+        $photo->gallery_id = $galleryId;
         $photo->uuid_name = $uuidName;
         $photo->original_name = $file->getClientOriginalName();
         $photo->cover_name = $coverName;

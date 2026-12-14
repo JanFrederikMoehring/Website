@@ -42,7 +42,7 @@ class GalleryUploadController
         if ($path === false) {
             abort(500);
         }
-        $coverPath = $fileForCover->toJpeg(85)->storeAs('Images', $coverName);
+        $coverPath = $fileForCover->toJpeg()->storeAs('Images', $coverName);
         if ($coverPath === false) {
             abort(500);
         }

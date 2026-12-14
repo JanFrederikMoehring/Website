@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Model;
 
 /**
  * @property-read int $id
- * @property int $user_id
+ * @property ?int $user_id
  * @property int $gallery_id
  * @property string $uuid_name
  * @property string $original_name
