@@ -36,13 +36,16 @@ class GalleryUploadController
 
         $uuid = Str::uuid();
         $uuidName = $uuid . '.' . $file->getClientOriginalExtension();
-        $coverName = $uuid . '_cover.' . $file->getClientOriginalExtension();
+        $coverName = $uuid . '_cover.jpg';
 
         $path = $file->storeAs('Images', $uuidName);
         if ($path === false) {
             abort(500);
         }
-        $coverPath = $fileForCover->storeAs('Images', $coverName);
+        $coverPath = $fileForCover->toJpeg(85)->storeAs('Images', $coverName);
+        if ($coverPath === false) {
+            abort(500);
+        }
 
         $fileSize = Number::filesize($file->getSize());
 

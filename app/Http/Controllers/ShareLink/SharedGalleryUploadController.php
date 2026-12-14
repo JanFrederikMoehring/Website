@@ -39,7 +39,7 @@ class SharedGalleryUploadController
 
         $uuid = Str::uuid();
         $uuidName = $uuid . '.' . $file->getClientOriginalExtension();
-        $coverName = $uuid . '_cover.' . $file->getClientOriginalExtension();
+        $coverName = $uuid . '_cover.jpg';
 
         $path = $file->storeAs('Images', $uuidName);
         if ($path === false) {
