@@ -12,9 +12,9 @@ return new class() extends Migration {
         Schema::create('share_links', function (Blueprint $table) {
             $table->id();
             $table->string('share_link_uuid');
-            $table->string('user_id');
-            $table->string('gallery_id')->nullable();
-            $table->string('photo_id')->nullable();
+            $table->integer('user_id');
+            $table->integer('gallery_id')->nullable();
+            $table->integer('photo_id')->nullable();
 
             $table->timestamps();
 

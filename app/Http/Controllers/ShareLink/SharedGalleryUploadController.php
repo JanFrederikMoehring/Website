@@ -56,7 +56,7 @@ class SharedGalleryUploadController
 
         $photo = new Photo();
 
-        $photo->user_id = null;
+        $photo->user_id = $shareLink->user_id;
         $photo->gallery_id = $galleryId;
         $photo->uuid_name = $uuidName;
         $photo->original_name = $file->getClientOriginalName();

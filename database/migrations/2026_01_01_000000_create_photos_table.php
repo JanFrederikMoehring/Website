@@ -11,8 +11,8 @@ return new class() extends Migration {
     {
         Schema::create('photos', function (Blueprint $table) {
             $table->id();
-            $table->string('user_id')->nullable();
-            $table->string('gallery_id');
+            $table->integer('user_id');
+            $table->integer('gallery_id');
             $table->string('uuid_name');
             $table->string('original_name');
             $table->string('cover_name');
