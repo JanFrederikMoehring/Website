@@ -21,7 +21,7 @@ class SharedGalleryUploadController
             'uploads' => ['required',
                 File::image()
                     ->min(1)
-                    ->max(5120)
+                    ->max(10240)
                     ->types(['jpg', 'jpeg', 'png', 'webp', 'heic', 'heif'])],
         ]);
 
