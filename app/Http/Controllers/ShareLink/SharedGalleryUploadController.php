@@ -40,19 +40,19 @@ class SharedGalleryUploadController
 
         $path = $file->storeAs('Images', $uuidName);
         if ($path === false) {
-            abort(501);
+            abort(500);
         }
         $coverPath = $fileForCover->toJpeg()->storeAs('Images', $coverName);
         if ($coverPath === false) {
-            abort(505);
+            abort(500);
         }
 
         $fileSize = Number::filesize($file->getSize());
 
         $galleryId = $shareLink->gallery_id;
-        if (!is_int($galleryId)) {
-            abort(404);
-        }
+//        if (!is_int($galleryId)) {
+//            abort(404);
+//        }
 
         $photo = new Photo();
 
