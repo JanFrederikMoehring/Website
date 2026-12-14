@@ -1,6 +1,6 @@
 <x-layout title="{{ $gallery->gallery_name }}">
 
-    <div class="grid grid-cols-1 gap-2 w-1/4 min-w-0 mx-2 mt-10">
+    <div class="grid grid-cols-1 gap-2 w-1/4 min-w-75 sm:mx-2 mt-5 mx-auto">
 
         <form action="{{ route('uploads', [$gallery->gallery_slug]) }}" method="POST" enctype="multipart/form-data" class="flex items-center w-full min-w-0 box-border gap-2">
             @csrf

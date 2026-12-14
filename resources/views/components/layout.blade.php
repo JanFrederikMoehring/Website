@@ -11,25 +11,27 @@
 <body>
 
     @if($header !== 'no')
-        <header class="my-4">
-            <x-button variant="secondary" type="link" id="abc" href="{{ route('index') }}">
+        <header class="grid grid-cols-4 gap-2 mr-4 max-w-100">
+            <x-button variant="secondary" type="link" href="{{ route('index') }}">
                 Home
             </x-button>
 
             <x-button variant="secondary" type="link" href="{{ route('jan-frederik') }}">
-                Jan-Frederik
+                JF
             </x-button>
 
             <x-button variant="secondary" type="link" href="{{ route('gallery.overview') }}">
                 Gallery
             </x-button>
 
-            <form method="POST" action="{{ route('logout') }}" class="fixed top-1 right-4">
+            <form id="logout-form" method="POST" action="{{ route('logout') }}" class="hidden">
                 @csrf
-                <x-button variant="secondary" type="submit">
-                    Logout
-                </x-button>
             </form>
+
+            <x-button variant="secondary" type="submit" form="logout-form">
+                Logout
+            </x-button>
+
         </header>
     @endif
 
