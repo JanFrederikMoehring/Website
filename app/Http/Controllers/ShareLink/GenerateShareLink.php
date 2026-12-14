@@ -16,6 +16,10 @@ class GenerateShareLink
 {
     public function __invoke(Gallery $gallery, Photo $photo): RedirectResponse
     {
+//        if ($gallery->exists) {
+//            dd('Gallery exists');
+//        }
+
         if ($gallery->exists) {
             $existingShareLinkUuid = DB::table('share_links')
                 ->where('gallery_id', $gallery->id)

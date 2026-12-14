@@ -61,7 +61,7 @@ Route::middleware('auth')->group(function () {
         ->name('make.gallery');
 });
 
-Route::post('/gallery/{gallery:gallery_slug}/shared-upload', SharedGalleryUploadController::class)
+Route::post('/share-link/{shareLink:share_link_uuid}/shared-upload', SharedGalleryUploadController::class)
     ->name('shared.uploads');
 
 Route::get('/share-link/{shareLink:share_link_uuid}', ShareLinkController::class)

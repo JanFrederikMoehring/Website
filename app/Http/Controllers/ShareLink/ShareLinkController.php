@@ -34,6 +34,6 @@ class ShareLinkController
             ]);
         }
 
-        abort(404);
+        abort(500);
     }
 }

@@ -16,5 +16,5 @@ return [
     |
     */
 
-    'default' => env('IMAGE_DRIVER', 'gd'),
+    'default' => env('IMAGE_DRIVER', 'imagick'),
 ];

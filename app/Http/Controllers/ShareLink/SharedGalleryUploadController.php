@@ -7,15 +7,17 @@ namespace App\Http\Controllers\ShareLink;
 use App\Helper\Auth;
 use App\Models\Gallery;
 use App\Models\Photo;
+use App\Models\ShareLink;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Number;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rules\File;
 
 class SharedGalleryUploadController
 {
-    public function __invoke(Gallery $gallery, Request $request): RedirectResponse
+    public function __invoke(ShareLink $shareLink, Request $request, Gallery $gallery): RedirectResponse
     {
         $request->validate([
             'uploads' => ['required',
@@ -32,7 +34,8 @@ class SharedGalleryUploadController
         }
 
         $fileForCover = $request->image('uploads')
-            ->cover(600, 600);
+            ->cover(600, 600)
+            ->toWebp();
 
         $uuid = Str::uuid();
         $uuidName = $uuid . '.' . $file->getClientOriginalExtension();
@@ -46,12 +49,17 @@ class SharedGalleryUploadController
 
         $fileSize = Number::filesize($file->getSize());
 
+        $gallery = DB::table('galleries')
+            ->where('id', $shareLink->gallery_id)
+            ->firstOrFail();
+
+
         # $userID = Auth::getUser()->id;
 
         $photo = new Photo();
 
-        # $photo->user_id = $userID;
-        $photo->gallery_id = $gallery->id;
+        $photo->user_id = null;
+        $photo->gallery_id = $shareLink->gallery_id;
         $photo->uuid_name = $uuidName;
         $photo->original_name = $file->getClientOriginalName();
         $photo->cover_name = $coverName;
