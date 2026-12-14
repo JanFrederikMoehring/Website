@@ -50,9 +50,9 @@ class SharedGalleryUploadController
         $fileSize = Number::filesize($file->getSize());
 
         $galleryId = $shareLink->gallery_id;
-//        if (!is_int($galleryId)) {
-//            abort(404);
-//        }
+        if (!is_int($galleryId)) {
+            abort(500);
+        }
 
         $photo = new Photo();
 
