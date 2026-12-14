@@ -13,8 +13,8 @@
             <p>{{ $photo->created_at }}</p>
             <p>{{ $photo->file_size }}</p>
             <p class="mt-3">
-                <x-button type="link" variant="primary" href="{{ route('generate.photo.share.link', ['photo' => $photo->uuid_name]) }}">
-                    Generate ShareLink
+                <x-button type="link" variant="primary" href="{{ route('delete.photos', ['photo' => $photo->uuid_name]) }}">
+                    Delete Photo
                 </x-button>
             </p>
             <p>

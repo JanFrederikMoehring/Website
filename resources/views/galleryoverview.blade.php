@@ -7,6 +7,8 @@
             </div>
         </form>
 
+        <x-error name="gallery"/>
+
     <div class="m-3">
         @foreach ($galleries as $gallery)
             <a href="{{ route('gallery', [$gallery->gallery_slug]) }}">

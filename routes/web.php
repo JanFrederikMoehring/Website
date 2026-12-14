@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Http\Controllers\DeleteGalleryController;
+use App\Http\Controllers\DeletePhotoController;
 use App\Http\Controllers\GalleryController;
 use App\Http\Controllers\GalleryOverviewController;
 use App\Http\Controllers\GalleryUploadController;
@@ -27,6 +28,9 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/photos/{photo}', PhotoController::class)
         ->name('photos');
+
+    Route::get('/photos/{photo:uuid_name}/delete', DeletePhotoController::class)
+        ->name('delete.photos');
 
     Route::get('/photos/original/{photo}', PhotoOriginalController::class)
         ->name('original.photos');
