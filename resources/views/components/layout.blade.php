@@ -8,10 +8,10 @@
     <title>{{ html_entity_decode($title, ENT_QUOTES, 'UTF-8') }}</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
-<body>
+<body class="min-h-screen w-full">
 
     @if($header !== 'no')
-        <header class="grid grid-cols-4 gap-2 mr-4 max-w-100">
+        <header class="grid grid-cols-4 gap-2 max-w-100 p-2">
             <x-button variant="secondary" type="link" href="{{ route('index') }}">
                 Home
             </x-button>
@@ -39,7 +39,7 @@
         {{ $slot }}
     </main>
 
-    <footer class="fixed bottom-0 left-0 m-3 bg-white rounded-full p-1">
+    <footer class="fixed bottom-0 left-0 p-3 bg-white rounded-full p-1">
         © 2026 JFM
     </footer>
 </body>
