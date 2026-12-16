@@ -18,13 +18,25 @@
                         Delete Photo
                     </x-button>
                 </p>
+
                 <p>
-                    <a class="m-3" target="_blank" href="{{ session('shareLink') }}">{{ session('shareLink') }}</a>
+                    <a class="p-3" target="_blank" href="{{ session('shareLink') }}">{{ session('shareLink') }}</a>
                 </p>
         </div>
 
+
         </div>
-        <img class="max-h-[87vh] max-w-[80vw] md:max-w-[44vw] outline-2 outline-offset-4 rounded" src="{{ route('original.photos', ['photo' => $photo->uuid_name]) }}" alt="{{ $photo->original_name }}">
+
+        <div>
+            <p class="pb-3">
+                @if($photo->mime_type === 'image/heic')
+                    HEIC images may not be shown in your browser
+                @endif
+            </p>
+            <img class="max-h-[87vh] max-w-[80vw] md:max-w-[44vw] outline-2 outline-offset-4 rounded justify-self-center" src="{{ route('original.photos', ['photo' => $photo->uuid_name]) }}" alt="{{ $photo->original_name }}">
+        </div>
+
+
         </div>
 
 </x-layout>
